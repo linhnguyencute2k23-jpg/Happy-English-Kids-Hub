@@ -1,0 +1,2853 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy English Kids Hub - Luyện 4 Kỹ Năng Tiếng Anh Tiểu Học (Pre-A1 - B1)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Nunito & Baloo 2 for friendly primary school look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Baloo 2"', 'cursive', 'sans-serif'],
+            sans: ['"Nunito"', 'sans-serif'],
+          },
+          colors: {
+            skykid: '#38bdf8',
+            sunkid: '#fbbf24',
+            mintkid: '#34d399',
+            coralkid: '#fb7185',
+            purplekid: '#a78bfa'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle at top left, #e0f2fe 0%, #fef9c3 48%, #fce7f3 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-kid {
+      font-family: 'Baloo 2', cursive, sans-serif;
+    }
+    /* Cute 3D Kid Buttons */
+    .btn-3d {
+      transition: all 0.15s ease;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.16);
+    }
+    .btn-3d:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.16);
+    }
+    .card-bounce {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+    }
+    .card-bounce:hover {
+      transform: translateY(-4px);
+    }
+    /* Flashcard 3D Flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-inner {
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+    /* Pulse ring for microphone */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7); }
+      70% { transform: scale(1.05); box-shadow: 0 0 0 18px rgba(244, 63, 94, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+    }
+    .mic-recording {
+      animation: pulseRing 1.4s infinite;
+    }
+    /* Highlighted interactive words in reading */
+    .vocab-highlight {
+      background: linear-gradient(120deg, #fef08a 0%, #fde047 100%);
+      padding: 1px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 800;
+      color: #854d0e;
+      border-bottom: 2px dashed #ca8a04;
+      transition: all 0.15s;
+      display: inline-block;
+    }
+    .vocab-highlight:hover {
+      background: #facc15;
+      transform: scale(1.05);
+    }
+    /* Print Certificate cleanly */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificatePrintArea, #certificatePrintArea * {
+        visibility: visible;
+      }
+      #certificatePrintArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-200">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Vocabulary Tooltip Modal/Popover -->
+  <div id="vocabPopover" class="hidden fixed z-50 bg-white border-4 border-amber-400 rounded-2xl shadow-2xl p-4 max-w-xs w-72 transition-all">
+    <div class="flex justify-between items-start gap-2">
+      <div>
+        <span id="popEmoji" class="text-3xl">🌟</span>
+        <h4 id="popWord" class="font-kid text-2xl text-indigo-700 font-extrabold inline ml-1">Word</h4>
+      </div>
+      <button onclick="closeVocabPopover()" class="text-slate-400 hover:text-rose-500 text-lg px-2">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <p id="popMeaning" class="text-emerald-700 font-bold text-base mt-1">Nghĩa tiếng Việt</p>
+    <p id="popExample" class="text-slate-600 text-sm italic mt-1 bg-slate-50 p-2 rounded-xl border border-slate-100"></p>
+    <button id="popSpeakBtn" class="mt-3 w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-3 rounded-xl btn-3d text-sm flex items-center justify-center gap-2">
+      <i class="fa-solid fa-volume-high"></i> Nghe phát âm (Listen)
+    </button>
+  </div>
+
+  <!-- Top Header Navigation -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 border-b-4 border-sky-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchMainView('practice')">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-500 flex items-center justify-center text-2xl shadow-md text-white">
+          🦉
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-indigo-900 leading-none tracking-tight">
+            Happy English <span class="text-sky-500">Kids Hub</span>
+          </h1>
+          <p class="text-xs font-bold text-slate-500">Luyện 4 Kỹ Năng Tiểu Học • Pre-A1 ➔ B1</p>
+        </div>
+      </div>
+
+      <!-- Right Status & Controls -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Star Counter -->
+        <div onclick="openCertificateModal()" title="Nhấn để xem Giấy Khen!" class="cursor-pointer bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 px-3 py-1.5 rounded-2xl flex items-center gap-2 transition">
+          <span class="text-xl">⭐</span>
+          <div>
+            <div class="text-xs font-bold text-amber-800 leading-none">Sao tích lũy</div>
+            <div id="headerStars" class="font-kid text-lg font-extrabold text-amber-600 leading-tight">0</div>
+          </div>
+        </div>
+
+        <!-- Streak Counter -->
+        <div class="bg-rose-100 border-2 border-rose-300 px-3 py-1.5 rounded-2xl flex items-center gap-1.5">
+          <span class="text-lg">🔥</span>
+          <span id="headerStreak" class="font-kid text-base font-extrabold text-rose-600">0 chuỗi đúng</span>
+        </div>
+
+        <!-- Student Profile Button -->
+        <button onclick="openProfileModal()" class="bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-200 px-3 py-1.5 rounded-2xl flex items-center gap-2 transition">
+          <span id="headerAvatar" class="text-2xl">🦊</span>
+          <div class="text-left hidden sm:block">
+            <div class="text-[11px] text-indigo-500 font-bold leading-none">Học sinh</div>
+            <div id="headerStudentName" class="text-sm font-extrabold text-indigo-900 leading-tight">Bạn Nhỏ</div>
+          </div>
+        </button>
+
+        <!-- Certificate Button -->
+        <button onclick="openCertificateModal()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-3 py-2 rounded-2xl btn-3d text-xs sm:text-sm flex items-center gap-1.5">
+          <i class="fa-solid fa-award"></i> <span class="hidden md:inline">Giấy Khen</span>
+        </button>
+
+        <!-- Teacher Mode Button -->
+        <button onclick="openTeacherModal()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold px-3 py-2 rounded-2xl btn-3d text-xs sm:text-sm flex items-center gap-1.5">
+          <i class="fa-solid fa-chalkboard-user"></i> <span class="hidden md:inline">Giáo Viên</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-6">
+
+    <!-- STEP 1 & 2: CEFR LEVEL SELECTOR + PROGRESS OVERVIEW BANNER -->
+    <section class="bg-white/90 rounded-3xl p-4 sm:p-6 shadow-lg border-4 border-white">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <!-- Level Selector (7 cols) -->
+        <div class="lg:col-span-7 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg sm:text-xl font-extrabold text-indigo-900 flex items-center gap-2">
+              <span class="bg-indigo-100 text-indigo-600 w-7 h-7 rounded-full inline-flex items-center justify-center text-sm">1</span>
+              Chọn Cấp Độ (Choose Your Level)
+            </h2>
+            <span id="levelBadgeDesc" class="text-xs font-bold px-3 py-1 rounded-full bg-sky-100 text-sky-700">
+              Từ đơn & cụm từ ngắn
+            </span>
+          </div>
+          <div id="levelSelectorGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <!-- Dynamically rendered level buttons -->
+          </div>
+        </div>
+
+        <!-- 4 Skills Mastery Mini-Bars (5 cols) -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-indigo-50 to-sky-50 rounded-2xl p-3.5 border-2 border-indigo-100">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">
+              📊 Tiến Độ 4 Kỹ Năng (Skill Mastery)
+            </span>
+            <button onclick="openCertificateModal()" class="text-xs font-bold text-indigo-600 hover:underline">
+              Xem chi tiết ➔
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div>
+              <div class="flex justify-between font-bold text-sky-700 mb-0.5">
+                <span>🎧 Listening</span><span id="statListen">0⭐</span>
+              </div>
+              <div class="h-2.5 bg-white rounded-full overflow-hidden border border-sky-200">
+                <div id="barListen" class="h-full bg-sky-400 rounded-full transition-all duration-500" style="width: 8%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between font-bold text-rose-700 mb-0.5">
+                <span>🎙️ Speaking</span><span id="statSpeak">0⭐</span>
+              </div>
+              <div class="h-2.5 bg-white rounded-full overflow-hidden border border-rose-200">
+                <div id="barSpeak" class="h-full bg-rose-400 rounded-full transition-all duration-500" style="width: 8%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between font-bold text-emerald-700 mb-0.5">
+                <span>📖 Reading</span><span id="statRead">0⭐</span>
+              </div>
+              <div class="h-2.5 bg-white rounded-full overflow-hidden border border-emerald-200">
+                <div id="barRead" class="h-full bg-emerald-400 rounded-full transition-all duration-500" style="width: 8%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between font-bold text-amber-700 mb-0.5">
+                <span>✍️ Writing</span><span id="statWrite">0⭐</span>
+              </div>
+              <div class="h-2.5 bg-white rounded-full overflow-hidden border border-amber-200">
+                <div id="barWrite" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 8%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: TOPIC SELECTOR -->
+      <div class="mt-5 pt-4 border-t-2 border-slate-100">
+        <h2 class="text-lg sm:text-xl font-extrabold text-indigo-900 flex items-center gap-2 mb-3">
+          <span class="bg-amber-100 text-amber-700 w-7 h-7 rounded-full inline-flex items-center justify-center text-sm">2</span>
+          Chọn Chủ Đề Yêu Thích (Choose a Topic)
+        </h2>
+        <div id="topicSelectorGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          <!-- Dynamically rendered topic cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: 4 SKILLS TABS -->
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <h2 class="text-lg sm:text-xl font-extrabold text-indigo-900 flex items-center gap-2">
+          <span class="bg-emerald-100 text-emerald-700 w-7 h-7 rounded-full inline-flex items-center justify-center text-sm">3</span>
+          Chọn Kỹ Năng Rèn Luyện (Practice 4 Skills)
+        </h2>
+        <div id="activeContextPill" class="text-xs sm:text-sm font-extrabold bg-white px-4 py-1.5 rounded-full shadow-sm border-2 border-indigo-100 text-indigo-800">
+          🐾 Con vật • Cấp độ Pre-A1
+        </div>
+      </div>
+
+      <!-- Big Colorful Skill Tabs -->
+      <div id="skillTabsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- Dynamically rendered skill buttons -->
+      </div>
+
+      <!-- Dynamic Interactive Workspace -->
+      <div id="skillWorkspace" class="bg-white rounded-3xl p-4 sm:p-7 shadow-xl border-4 border-indigo-100 min-h-[430px] transition-all">
+        <!-- Content rendered by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer for Teachers & Students -->
+  <footer class="max-w-7xl mx-auto px-4 py-6 text-center text-xs sm:text-sm text-slate-500 font-semibold">
+    <p>🌈 <strong>Happy English Kids Hub</strong> — Thiết kế tối ưu cho học sinh Tiểu học Việt Nam (Pre-A1, A1, A2, B1) • Hỗ trợ bảng tương tác thông minh (Smartboard), iPad & Máy tính.</p>
+  </footer>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- 1. Student Profile Modal -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border-4 border-indigo-300 shadow-2xl space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="text-2xl font-extrabold text-indigo-900">🎒 Hồ Sơ Học Sinh</h3>
+        <button onclick="closeProfileModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 font-bold">✕</button>
+      </div>
+      <div>
+        <label class="block text-sm font-bold text-slate-700 mb-1">Tên của em (Your Name):</label>
+        <input id="inputStudentName" type="text" maxlength="25" placeholder="Ví dụ: Minh Anh - Lớp 4A" class="w-full px-4 py-2.5 rounded-2xl border-2 border-indigo-200 focus:border-indigo-500 outline-none font-bold text-indigo-900" />
+      </div>
+      <div>
+        <label class="block text-sm font-bold text-slate-700 mb-2">Chọn người bạn đồng hành (Choose Avatar):</label>
+        <div id="avatarPickerGrid" class="grid grid-cols-5 gap-2">
+          <!-- Avatars injected by JS -->
+        </div>
+      </div>
+      <button onclick="saveStudentProfile()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-3 rounded-2xl btn-3d text-base">
+        Lưu Hồ Sơ (Save Profile) ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. Certificate Modal -->
+  <div id="certificateModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 border-4 border-amber-400 shadow-2xl space-y-4 my-8">
+      <div class="flex justify-between items-center">
+        <h3 class="text-2xl font-extrabold text-amber-700 flex items-center gap-2">🏆 Bảng Vàng & Giấy Khen</h3>
+        <button onclick="closeCertificateModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 font-bold">✕</button>
+      </div>
+
+      <!-- Printable Certificate Box -->
+      <div id="certificatePrintArea" class="bg-gradient-to-br from-amber-50 via-white to-sky-50 border-8 border-double border-amber-400 rounded-3xl p-6 text-center space-y-3 shadow-inner relative">
+        <div class="text-4xl">👑 ⭐ 🦉 ⭐ 👑</div>
+        <div class="text-xs font-extrabold uppercase tracking-widest text-amber-700">Happy English Kids Hub • Primary School Award</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-indigo-900">STAR STUDENT CERTIFICATE</h2>
+        <p class="text-sm font-bold text-slate-600">Giấy khen trao tặng cho học sinh chăm ngoan:</p>
+        <div class="py-2">
+          <span id="certAvatar" class="text-4xl mr-2">🦊</span>
+          <span id="certName" class="font-kid text-3xl sm:text-4xl font-extrabold text-rose-600 underline decoration-amber-400">Bạn Nhỏ</span>
+        </div>
+        <p id="certRankTitle" class="inline-block bg-amber-200 text-amber-900 font-extrabold px-4 py-1 rounded-full text-sm">
+          Danh hiệu: Nhà Thám Hiểm Tiếng Anh Nhí 🌟
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-3 text-xs font-bold">
+          <div class="bg-white p-2.5 rounded-xl border border-sky-200">
+            <div class="text-sky-600">🎧 Nghe</div>
+            <div id="certListen" class="text-lg font-extrabold text-slate-800">0 ⭐</div>
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-rose-200">
+            <div class="text-rose-600">🎙️ Nói</div>
+            <div id="certSpeak" class="text-lg font-extrabold text-slate-800">0 ⭐</div>
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-emerald-200">
+            <div class="text-emerald-600">📖 Đọc</div>
+            <div id="certRead" class="text-lg font-extrabold text-slate-800">0 ⭐</div>
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-amber-200">
+            <div class="text-amber-600">✍️ Viết</div>
+            <div id="certWrite" class="text-lg font-extrabold text-slate-800">0 ⭐</div>
+          </div>
+        </div>
+        <div class="pt-3 flex justify-between items-center text-xs text-slate-500 font-bold border-t border-amber-200 mt-3">
+          <span id="certDate">Ngày cấp: --/--/----</span>
+          <span>Tổng cộng: <strong id="certTotalStars" class="text-amber-600 text-sm">0 ⭐</strong></span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-end gap-2.5">
+        <button onclick="copyProgressSummary()" class="bg-sky-500 hover:bg-sky-600 text-white font-bold px-4 py-2.5 rounded-2xl btn-3d text-sm flex items-center gap-2">
+          <i class="fa-solid fa-copy"></i> Sao chép kết quả gửi Cô/Thầy
+        </button>
+        <button onclick="window.print()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-2.5 rounded-2xl btn-3d text-sm flex items-center gap-2">
+          <i class="fa-solid fa-print"></i> In Giấy Khen (Print)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Teacher Mode Modal -->
+  <div id="teacherModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 border-4 border-purple-400 shadow-2xl space-y-5 my-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b pb-3">
+        <div>
+          <h3 class="text-2xl font-extrabold text-purple-900 flex items-center gap-2">
+            👩‍🏫 Chế Độ Giáo Viên (Teacher Studio)
+          </h3>
+          <p class="text-xs font-bold text-slate-500">Thêm từ vựng / mẫu câu theo bài học trên lớp (SGK Global Success, Family & Friends, i-Learn Smart Start...)</p>
+        </div>
+        <button onclick="closeTeacherModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 font-bold">✕</button>
+      </div>
+
+      <!-- Add Custom Item Form -->
+      <div class="bg-purple-50 rounded-2xl p-4 border-2 border-purple-200 space-y-3">
+        <h4 class="font-extrabold text-purple-900 text-base">➕ Thêm Từ Vựng & Mẫu Câu Mới</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Cấp độ (CEFR Level):</label>
+            <select id="tLevel" class="w-full p-2.5 rounded-xl border-2 border-purple-200 font-bold bg-white">
+              <option value="Pre-A1">Pre-A1 (Làm quen - Lớp 1, 2)</option>
+              <option value="A1">A1 (Cơ bản - Lớp 3, 4)</option>
+              <option value="A2">A2 (Sơ cấp - Lớp 4, 5)</option>
+              <option value="B1">B1 (Trung cấp / Bồi dưỡng HSG)</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Chủ đề (Topic):</label>
+            <select id="tTopic" class="w-full p-2.5 rounded-xl border-2 border-purple-200 font-bold bg-white">
+              <option value="animals">🐾 Animals (Con vật)</option>
+              <option value="actions">🏃 Actions & Hobbies (Hoạt động)</option>
+              <option value="colors">🎨 Colors (Màu sắc)</option>
+              <option value="numbers">🔢 Numbers (Con số)</option>
+              <option value="adjectives">✨ Adjectives (Tính từ đặc điểm)</option>
+              <option value="mixed">🌟 Mixed / Daily Life (Tổng hợp)</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Từ vựng / Cụm từ tiếng Anh:</label>
+            <input id="tWord" type="text" placeholder="VD: peacock / play badminton" class="w-full p-2.5 rounded-xl border-2 border-purple-200 font-bold" />
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Nghĩa tiếng Việt & Emoji:</label>
+            <div class="flex gap-2">
+              <input id="tEmoji" type="text" maxlength="4" placeholder="🦚" class="w-16 text-center p-2.5 rounded-xl border-2 border-purple-200 font-bold text-lg" />
+              <input id="tMeaning" type="text" placeholder="VD: con công" class="flex-1 p-2.5 rounded-xl border-2 border-purple-200 font-bold" />
+            </div>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="font-bold text-slate-700 block mb-1">Câu ví dụ luyện Nghe - Nói - Sắp xếp câu (Example Sentence):</label>
+            <input id="tSentence" type="text" placeholder="VD: The peacock has colourful feathers." class="w-full p-2.5 rounded-xl border-2 border-purple-200 font-bold" />
+          </div>
+        </div>
+        <button onclick="addTeacherCustomItem()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-extrabold py-2.5 rounded-xl btn-3d text-sm">
+          Lưu vào kho bài học của lớp 📚
+        </button>
+      </div>
+
+      <!-- Custom Items List -->
+      <div class="space-y-2">
+        <div class="flex justify-between items-center">
+          <h4 class="font-extrabold text-slate-800 text-sm">📋 Danh sách từ/câu Giáo viên đã thêm (<span id="customCount">0</span>)</h4>
+        </div>
+        <div id="teacherCustomList" class="max-h-40 overflow-y-auto space-y-1.5 text-xs">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Classroom Tools / Reset -->
+      <div class="border-t pt-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs text-slate-500 font-semibold">
+          Mẹo: Giáo viên có thể chiếu lên màn hình lớp học để tổ chức trò chơi chia đội thi đua tích Sao!
+        </div>
+        <div id="resetConfirmWrap">
+          <button onclick="showResetConfirm()" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold px-4 py-2 rounded-xl text-xs">
+            🔄 Đặt lại điểm sao cho học sinh mới
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= APPLICATION JAVASCRIPT ================= -->
+  <script>
+    // =========================================================================
+    // 1. SOUND EFFECTS ENGINE (Web Audio API - No external audio files needed)
+    // =========================================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === 'correct') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.18, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.26);
+          });
+        } else if (type === 'wrong') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(160, now + 0.28);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.31);
+        } else if (type === 'click') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(620, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        }
+      } catch (e) {
+        // Ignore audio context errors cleanly
+      }
+    }
+
+    // =========================================================================
+    // 2. SPEECH SYNTHESIS (Text-to-Speech) WITH NORMAL & TURTLE SPEED
+    // =========================================================================
+    function speakEnglish(text, rate = 0.92) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Trình duyệt chưa hỗ trợ đọc âm thanh tự động.', 'info');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = rate;
+      utter.pitch = 1.08; // Friendly upbeat tone for kids
+
+      const voices = window.speechSynthesis.getVoices();
+      const preferredVoice = voices.find(v =>
+        v.lang.startsWith('en') && (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Natural') || v.name.includes('Zira'))
+      ) || voices.find(v => v.lang.startsWith('en'));
+      if (preferredVoice) utter.voice = preferredVoice;
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    // =========================================================================
+    // 3. METADATA: LEVELS, TOPICS, SKILLS & COMPREHENSIVE CURRICULUM DATABASE
+    // =========================================================================
+    const LEVELS = [
+      { id: 'Pre-A1', name: 'Pre-A1', vn: 'Làm quen (Lớp 1-2)', desc: 'Từ đơn & cụm từ ngắn sinh động', color: 'from-sky-400 to-cyan-500', badgeBg: 'bg-sky-100 text-sky-800', icon: '🐣' },
+      { id: 'A1', name: 'A1 Movers', vn: 'Cơ bản (Lớp 3-4)', desc: 'Câu đơn, hiện tại tiếp diễn & sở thích', color: 'from-emerald-400 to-teal-500', badgeBg: 'bg-emerald-100 text-emerald-800', icon: '🐥' },
+      { id: 'A2', name: 'A2 Flyers', vn: 'Sơ cấp (Lớp 4-5)', desc: 'Đoạn hội thoại, so sánh & giải thích lý do', color: 'from-amber-400 to-orange-500', badgeBg: 'bg-amber-100 text-amber-800', icon: '🦅' },
+      { id: 'B1', name: 'B1 Pet Jr.', vn: 'Trung cấp (Nâng cao)', desc: 'Câu chuyện dài, tính từ phong phú & viết đoạn', color: 'from-purple-500 to-indigo-600', badgeBg: 'bg-purple-100 text-purple-800', icon: '🦄' }
+    ];
+
+    const TOPICS = [
+      { id: 'animals', name: 'Animals', vn: 'Con vật', emoji: '🐾', bg: 'bg-orange-50 border-orange-300 text-orange-900', activeBg: 'bg-orange-500 text-white border-orange-600' },
+      { id: 'actions', name: 'Actions & Hobbies', vn: 'Hoạt động', emoji: '🏃', bg: 'bg-sky-50 border-sky-300 text-sky-900', activeBg: 'bg-sky-500 text-white border-sky-600' },
+      { id: 'colors', name: 'Colors', vn: 'Màu sắc', emoji: '🎨', bg: 'bg-pink-50 border-pink-300 text-pink-900', activeBg: 'bg-pink-500 text-white border-pink-600' },
+      { id: 'numbers', name: 'Numbers', vn: 'Con số', emoji: '🔢', bg: 'bg-emerald-50 border-emerald-300 text-emerald-900', activeBg: 'bg-emerald-500 text-white border-emerald-600' },
+      { id: 'adjectives', name: 'Adjectives', vn: 'Tính từ đặc điểm', emoji: '✨', bg: 'bg-amber-50 border-amber-300 text-amber-900', activeBg: 'bg-amber-500 text-white border-amber-600' },
+      { id: 'mixed', name: 'Daily Challenge', vn: 'Tổng hợp', emoji: '🌟', bg: 'bg-purple-50 border-purple-300 text-purple-900', activeBg: 'bg-purple-600 text-white border-purple-700' }
+    ];
+
+    const SKILLS = [
+      { id: 'listening', name: 'Listening', vn: 'Kỹ năng Nghe', icon: '🎧', color: 'bg-sky-500 border-sky-700', light: 'bg-sky-50 text-sky-800 border-sky-200' },
+      { id: 'speaking', name: 'Speaking', vn: 'Kỹ năng Nói', icon: '🎙️', color: 'bg-rose-500 border-rose-700', light: 'bg-rose-50 text-rose-800 border-rose-200' },
+      { id: 'reading', name: 'Reading', vn: 'Kỹ năng Đọc', icon: '📖', color: 'bg-emerald-500 border-emerald-700', light: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+      { id: 'writing', name: 'Writing', vn: 'Kỹ năng Viết', icon: '✍️', color: 'bg-amber-500 border-amber-700', light: 'bg-amber-50 text-amber-800 border-amber-200' }
+    ];
+
+    const AVATARS = ['🦊', '🐼', '🐰', '🦁', '🐸', '🐱', '🐶', '🦄', '🐨', '🐯'];
+
+    // Comprehensive Curriculum Data for all 6 Topics x 4 Levels
+    const CURRICULUM = {
+      animals: {
+        'Pre-A1': {
+          vocab: [
+            { word: 'cat', vn: 'con mèo', emoji: '🐱', sentence: 'It is a cute cat.' },
+            { word: 'dog', vn: 'con chó', emoji: '🐶', sentence: 'I have a brown dog.' },
+            { word: 'duck', vn: 'con vịt', emoji: '🦆', sentence: 'The yellow duck can swim.' },
+            { word: 'elephant', vn: 'con voi', emoji: '🐘', sentence: 'Look at the big elephant.' },
+            { word: 'monkey', vn: 'con khỉ', emoji: '🐒', sentence: 'The monkey likes bananas.' }
+          ],
+          story: {
+            title: 'At the Pet Shop (Ở tiệm thú cưng)',
+            text: 'Hello! I am Nam. Look at the {cat}. It is white. Look at the {dog}. It is brown. Look at the yellow {duck}. I love animals!',
+            questions: [
+              { q: 'What color is the cat?', options: ['White', 'Black', 'Green'], ans: 0 },
+              { q: 'Which animal is yellow?', options: ['The dog', 'The duck', 'The elephant'], ans: 1 }
+            ]
+          },
+          openPrompt: 'What animal do you like? (Em thích con vật nào?)',
+          writingPrompt: {
+            instruction: 'Em hãy viết 2-3 câu đơn giản giới thiệu con vật em yêu thích.',
+            starters: ['I like the ...', 'It is ...', 'It can ...'],
+            wordBank: ['cat', 'dog', 'rabbit', 'cute', 'small', 'run', 'jump']
+          }
+        },
+        'A1': {
+          vocab: [
+            { word: 'dolphin', vn: 'cá heo', emoji: '🐬', sentence: 'The dolphin is jumping in the sea.' },
+            { word: 'giraffe', vn: 'hươu cao cổ', emoji: '🦒', sentence: 'A giraffe has got a very long neck.' },
+            { word: 'kangaroo', vn: 'chuột túi', emoji: '🦘', sentence: 'A kangaroo can jump very fast.' },
+            { word: 'parrot', vn: 'con vẹt', emoji: '🦜', sentence: 'The colourful parrot is singing loudly.' },
+            { word: 'panda', vn: 'gấu trúc', emoji: '🐼', sentence: 'The panda is eating green bamboo.' }
+          ],
+          story: {
+            title: 'A Sunny Day at the Zoo (Một ngày nắng ở sở thú)',
+            text: 'Today my class is at the zoo. First, we see a tall {giraffe} eating green leaves. Next to the giraffe, a cute {panda} is sleeping on a rock. My favourite animal is the {parrot} because it can say hello!',
+            questions: [
+              { q: 'What is the tall giraffe eating?', options: ['Bananas', 'Green leaves', 'Fish'], ans: 1 },
+              { q: 'Where is the panda sleeping?', options: ['On a rock', 'In the sea', 'In a tree'], ans: 0 },
+              { q: 'Why does the writer like the parrot?', options: ['It can swim fast', 'It can say hello', 'It has a long neck'], ans: 1 }
+            ]
+          },
+          openPrompt: 'Describe your favourite zoo animal. What does it look like and what can it do?',
+          writingPrompt: {
+            instruction: 'Viết 3-4 câu tả một con vật ở sở thú (hình dáng, màu sắc và hoạt động của nó).',
+            starters: ['My favourite animal is the ...', 'It is ... and ...', 'It likes eating ...'],
+            wordBank: ['giraffe', 'panda', 'dolphin', 'tall', 'clever', 'bamboo', 'swim', 'leaves']
+          }
+        },
+        'A2': {
+          vocab: [
+            { word: 'cheetah', vn: 'báo săn', emoji: '🐆', sentence: 'A cheetah runs faster than a horse.' },
+            { word: 'octopus', vn: 'bạch tuộc', emoji: '🐙', sentence: 'An octopus has eight long tentacles.' },
+            { word: 'penguin', vn: 'chim cánh cụt', emoji: '🐧', sentence: 'Penguins cannot fly, but they swim well.' },
+            { word: 'tortoise', vn: 'rùa cạn', emoji: '🐢', sentence: 'The old tortoise walks more slowly than the rabbit.' },
+            { word: 'whale', vn: 'cá voi', emoji: '🐋', sentence: 'The blue whale is the biggest animal in the ocean.' }
+          ],
+          story: {
+            title: 'Amazing Ocean Animals (Những sinh vật biển kỳ diệu)',
+            text: 'Last Sunday, Mai visited the city aquarium with her parents. She learned that the blue {whale} is bigger than any dinosaur! She also watched a clever {octopus} hide behind coral reefs. Outside on the ice, funny {penguin} families were diving into the cold water.',
+            questions: [
+              { q: 'Where did Mai go last Sunday?', options: ['To the forest', 'To the city aquarium', 'To a farm'], ans: 1 },
+              { q: 'Which animal is bigger than any dinosaur?', options: ['The penguin', 'The octopus', 'The blue whale'], ans: 2 },
+              { q: 'What did the clever octopus do?', options: ['Hid behind coral reefs', 'Flew in the sky', 'Slept on the ice'], ans: 0 }
+            ]
+          },
+          openPrompt: 'Compare two animals you know (for example: a cheetah and a tortoise, or a dolphin and a shark). Why are they special?',
+          writingPrompt: {
+            instruction: 'Viết một đoạn văn ngắn (4-5 câu) so sánh 2 con vật hoặc kể về chuyến thăm sở thú/thủy cung của em.',
+            starters: ['Last weekend, I saw ...', 'In my opinion, ... is faster/bigger than ...', 'I love them because ...'],
+            wordBank: ['whale', 'penguin', 'cheetah', 'faster', 'bigger', 'clever', 'ocean', 'protect']
+          }
+        },
+        'B1': {
+          vocab: [
+            { word: 'endangered', vn: 'có nguy cơ tuyệt chủng', emoji: '🦏', sentence: 'Sea turtles are endangered animals that need our help.' },
+            { word: 'habitat', vn: 'môi trường sống', emoji: '🌳', sentence: 'The rainforest is a natural habitat for thousands of birds.' },
+            { word: 'predator', vn: 'động vật săn mồi', emoji: '🦅', sentence: 'Eagles are sharp-eyed predators in the sky.' },
+            { word: 'camouflage', vn: 'ngụy trang', emoji: '🦎', sentence: 'Chameleons use camouflage to blend in with trees.' },
+            { word: 'intelligent', vn: 'thông minh', emoji: '🐬', sentence: 'Dolphins are intelligent creatures that communicate with sounds.' }
+          ],
+          story: {
+            title: 'Protecting Wildlife Habitats (Bảo vệ môi trường sống hoang dã)',
+            text: 'Around the world, many {intelligent} wild animals are losing their natural {habitat} because of pollution and plastic waste. Sea turtles and pangolins are now {endangered} species. Fortunately, primary students can help by recycling plastic bottles, planting trees, and teaching friends to respect nature.',
+            questions: [
+              { q: 'Why are wild animals losing their natural habitat?', options: ['Because of pollution and plastic waste', 'Because of cold weather only', 'Because animals move to cities'], ans: 0 },
+              { q: 'Which animals are mentioned as endangered species?', options: ['Cats and dogs', 'Sea turtles and pangolins', 'Horses and cows'], ans: 1 },
+              { q: 'How can primary students help wildlife?', options: ['By buying more plastic', 'By recycling plastic and planting trees', 'By keeping wild animals at home'], ans: 1 }
+            ]
+          },
+          openPrompt: 'Why is it important to protect wild animals and their habitats? What can students do to help?',
+          writingPrompt: {
+            instruction: 'Viết một đoạn văn (5-7 câu) nêu ý kiến của em về cách bảo vệ các loài động vật hoang dã.',
+            starters: ['Wild animals play an important role in nature...', 'However, many species are endangered because...', 'To protect their habitat, students should...'],
+            wordBank: ['endangered', 'habitat', 'intelligent', 'recycle', 'pollution', 'forests', 'protect', 'future']
+          }
+        }
+      },
+
+      actions: {
+        'Pre-A1': {
+          vocab: [
+            { word: 'draw', vn: 'vẽ tranh', emoji: '🖍️', sentence: 'I can draw a flower.' },
+            { word: 'sing', vn: 'ca hát', emoji: '🎤', sentence: 'Let us sing a happy song.' },
+            { word: 'dance', vn: 'nhảy múa', emoji: '💃', sentence: 'She can dance very well.' },
+            { word: 'read', vn: 'đọc sách', emoji: '📖', sentence: 'I read a book every day.' },
+            { word: 'swim', vn: 'bơi lội', emoji: '🏊', sentence: 'He can swim in the pool.' }
+          ],
+          story: {
+            title: 'Fun After School (Giờ vui sau buổi học)',
+            text: 'Look at my friends! Linh can {sing} a song. Minh can {draw} a red car. Hoa can {dance}. I love to {read} picture books!',
+            questions: [
+              { q: 'What can Linh do?', options: ['Sing a song', 'Swim', 'Cook'], ans: 0 },
+              { q: 'What does Minh draw?', options: ['A blue bird', 'A red car', 'A house'], ans: 1 }
+            ]
+          },
+          openPrompt: 'What can you do? Can you sing, dance, or draw?',
+          writingPrompt: {
+            instruction: 'Viết 2-3 câu về những hoạt động em có thể làm được (I can...).',
+            starters: ['I can ...', 'My friend can ...'],
+            wordBank: ['draw', 'sing', 'dance', 'read', 'swim', 'run']
+          }
+        },
+        'A1': {
+          vocab: [
+            { word: 'play board games', vn: 'chơi cờ bàn', emoji: '🎲', sentence: 'We like playing board games on rainy days.' },
+            { word: 'listen to music', vn: 'nghe nhạc', emoji: '🎧', sentence: 'My brother is listening to music in his room.' },
+            { word: 'ride a bike', vn: 'đạp xe', emoji: '🚲', sentence: 'They are riding bikes in the park.' },
+            { word: 'make cakes', vn: 'làm bánh ngọt', emoji: '🧁', sentence: 'Mum and I like making cakes on Sundays.' },
+            { word: 'take photos', vn: 'chụp ảnh', emoji: '📷', sentence: 'Dad loves taking photos of flowers.' }
+          ],
+          story: {
+            title: 'Weekend Hobbies (Sở thích cuối tuần)',
+            text: 'It is Saturday afternoon. In the living room, Phong and his sister like to {play board games} together. In the kitchen, Mum is {make cakes} with strawberries. Grandpa is sitting in the garden to {listen to music}. Everyone is happy!',
+            questions: [
+              { q: 'Where are Phong and his sister?', options: ['In the kitchen', 'In the living room', 'At school'], ans: 1 },
+              { q: 'What is Mum making with strawberries?', options: ['Cakes', 'Soup', 'Bread'], ans: 0 },
+              { q: 'What is Grandpa doing in the garden?', options: ['Riding a bike', 'Taking photos', 'Listening to music'], ans: 2 }
+            ]
+          },
+          openPrompt: 'What do you like doing in your free time? Who do you play with?',
+          writingPrompt: {
+            instruction: 'Viết 3-4 câu về hoạt động yêu thích của em và gia đình vào cuối tuần.',
+            starters: ['At the weekend, I like ...', 'My sister/brother is ...', 'We have fun together!'],
+            wordBank: ['playing board games', 'listening to music', 'riding a bike', 'making cakes', 'park', 'family']
+          }
+        },
+        'A2': {
+          vocab: [
+            { word: 'go fishing', vn: 'đi câu cá', emoji: '🎣', sentence: 'My dad goes fishing by the lake twice a month.' },
+            { word: 'collect stamps', vn: 'sưu tầm tem', emoji: '📮', sentence: 'Collecting stamps teaches me about different countries.' },
+            { word: 'play badminton', vn: 'chơi cầu lông', emoji: '🏸', sentence: 'We usually play badminton after finishing homework.' },
+            { word: 'do puzzles', vn: 'giải câu đố / ghép hình', emoji: '🧩', sentence: 'Doing puzzles makes our brains sharper.' },
+            { word: 'plant flowers', vn: 'trồng hoa', emoji: '🌻', sentence: 'Grandma enjoys planting flowers on the balcony.' }
+          ],
+          story: {
+            title: 'Our School Club Fair (Ngày hội Câu lạc bộ trường em)',
+            text: 'Every Friday, our school holds exciting club activities. Lan joined the Sports Club to {play badminton} because she wants to stay healthy. Meanwhile, Khoa prefers quiet hobbies like {do puzzles} and {collect stamps}. Next Sunday, Khoa and his father will {go fishing} in the countryside.',
+            questions: [
+              { q: 'When does the school hold club activities?', options: ['Every Monday', 'Every Friday', 'Every Sunday'], ans: 1 },
+              { q: 'Why did Lan join the Sports Club?', options: ['To stay healthy', 'To collect stamps', 'To sleep'], ans: 0 },
+              { q: 'Where will Khoa and his father go fishing?', options: ['At the beach', 'In the countryside', 'In the swimming pool'], ans: 1 }
+            ]
+          },
+          openPrompt: 'Tell me about your favourite hobby. How often do you do it and why do you enjoy it?',
+          writingPrompt: {
+            instruction: 'Viết đoạn văn ngắn (4-5 câu) kể về sở thích của em, tần suất thực hiện và lý do em thích.',
+            starters: ['My favourite hobby is ...', 'I usually do it ...', 'I enjoy this activity because ...'],
+            wordBank: ['badminton', 'puzzles', 'healthy', 'relaxing', 'twice a week', 'friends', 'exciting']
+          }
+        },
+        'B1': {
+          vocab: [
+            { word: 'volunteer', vn: 'làm tình nguyện', emoji: '🤝', sentence: 'Students volunteer to clean the neighbourhood park.' },
+            { word: 'practice instruments', vn: 'luyện nhạc cụ', emoji: '🎻', sentence: 'Practicing instruments requires patience and daily effort.' },
+            { word: 'explore nature', vn: 'khám phá thiên nhiên', emoji: '🧭', sentence: 'Camping helps children explore nature safely.' },
+            { word: 'design posters', vn: 'thiết kế áp phích', emoji: '🎨', sentence: 'Our team designed posters for the Reading Festival.' },
+            { word: 'teamwork', vn: 'làm việc nhóm', emoji: '⚽', sentence: 'Playing football teaches us valuable teamwork skills.' }
+          ],
+          story: {
+            title: 'Learning New Skills Outside the Classroom',
+            text: 'Having a meaningful hobby helps young learners grow more confident. When students {practice instruments} like the guitar or piano, they learn patience. Outdoor activities that {explore nature} or {volunteer} in community gardens also build strong {teamwork} and kindness.',
+            questions: [
+              { q: 'What do students learn when they practice musical instruments?', options: ['Patience', 'Cooking', 'Driving'], ans: 0 },
+              { q: 'Which activities help build teamwork and kindness?', options: ['Watching TV all day', 'Volunteering in community gardens', 'Playing alone indoors'], ans: 1 },
+              { q: 'How do meaningful hobbies help young learners?', options: ['Make them tired', 'Help them grow more confident', 'Give them more homework'], ans: 1 }
+            ]
+          },
+          openPrompt: 'Should primary students spend more time on outdoor activities or indoor screen games? Explain your reasons.',
+          writingPrompt: {
+            instruction: 'Viết một đoạn văn (5-7 câu) giải thích lợi ích của việc tham gia các hoạt động ngoại khóa hoặc thể thao.',
+            starters: ['Taking part in outdoor activities is very beneficial for students...', 'First of all, it helps us...', 'Moreover, we can learn teamwork when...'],
+            wordBank: ['confident', 'teamwork', 'explore nature', 'volunteer', 'healthy', 'skills', 'friends']
+          }
+        }
+      },
+
+      colors: {
+        'Pre-A1': {
+          vocab: [
+            { word: 'red', vn: 'màu đỏ', emoji: '🍎', sentence: 'This is a red apple.' },
+            { word: 'blue', vn: 'màu xanh dương', emoji: '🚙', sentence: 'I see the blue sky.' },
+            { word: 'yellow', vn: 'màu vàng', emoji: '🌟', sentence: 'The yellow star is bright.' },
+            { word: 'green', vn: 'màu xanh lá', emoji: '🐸', sentence: 'A green frog is on a leaf.' },
+            { word: 'pink', vn: 'màu hồng', emoji: '🌸', sentence: 'She likes her pink bag.' }
+          ],
+          story: {
+            title: 'My Colourful Box (Hộp bút sắc màu)',
+            text: 'Look at my pencil box! I have a {red} pen. I have a {blue} ruler. Look at my {yellow} eraser and {pink} notebook. Colours are fun!',
+            questions: [
+              { q: 'What colour is the ruler?', options: ['Red', 'Blue', 'Green'], ans: 1 },
+              { q: 'What item is pink?', options: ['The pen', 'The notebook', 'The frog'], ans: 1 }
+            ]
+          },
+          openPrompt: 'What is your favourite color? Name one thing with that color!',
+          writingPrompt: {
+            instruction: 'Viết 2-3 câu giới thiệu màu sắc của đồ dùng học tập quanh em.',
+            starters: ['My favourite color is ...', 'My bag is ...', 'I have a ... pen.'],
+            wordBank: ['red', 'blue', 'yellow', 'green', 'pink', 'pen', 'bag']
+          }
+        },
+        'A1': {
+          vocab: [
+            { word: 'purple', vn: 'màu tím', emoji: '🍇', sentence: 'These purple grapes taste sweet.' },
+            { word: 'orange', vn: 'màu cam', emoji: '🎃', sentence: 'She is wearing an orange jacket.' },
+            { word: 'silver', vn: 'màu bạc', emoji: '🥈', sentence: 'The robot has shiny silver arms.' },
+            { word: 'golden', vn: 'màu vàng ánh kim', emoji: '👑', sentence: 'The princess wears a golden crown.' },
+            { word: 'rainbow', vn: 'cầu vồng bảy sắc', emoji: '🌈', sentence: 'We can see a rainbow after the rain.' }
+          ],
+          story: {
+            title: 'Painting a Rainbow Picture (Vẽ bức tranh cầu vồng)',
+            text: 'In Art class today, An is painting a big {rainbow} over the hills. She mixes red and yellow to make bright {orange}. Next, she paints sweet {purple} flowers near a {golden} sun. The teacher smiles at her picture!',
+            questions: [
+              { q: 'Which two colours make bright orange?', options: ['Blue and green', 'Red and yellow', 'Black and white'], ans: 1 },
+              { q: 'What colour are the flowers in An’s painting?', options: ['Purple', 'Silver', 'Grey'], ans: 0 }
+            ]
+          },
+          openPrompt: 'Describe the colors of the clothes you are wearing today or the colors in your classroom.',
+          writingPrompt: {
+            instruction: 'Viết 3-4 câu miêu tả màu sắc bức tranh hoặc trang phục yêu thích của em.',
+            starters: ['Today I am wearing ...', 'In my picture, there is a ...', 'I love bright colors!'],
+            wordBank: ['rainbow', 'purple', 'orange', 'golden', 'blue', 'shirt', 'flowers']
+          }
+        },
+        'A2': {
+          vocab: [
+            { word: 'light blue', vn: 'xanh da trời nhạt', emoji: '🩵', sentence: 'My bedroom walls are painted light blue.' },
+            { word: 'dark green', vn: 'xanh lá đậm', emoji: '🌲', sentence: 'Pine trees stay dark green all winter.' },
+            { word: 'bright', vn: 'rực rỡ, tươi sáng', emoji: '☀️', sentence: 'Butterflies have bright wings in spring.' },
+            { word: 'turquoise', vn: 'màu xanh ngọc bích', emoji: '🏝️', sentence: 'The island is famous for its turquoise water.' },
+            { word: 'pattern', vn: 'họa tiết', emoji: '🧣', sentence: 'Her scarf has a red and white striped pattern.' }
+          ],
+          story: {
+            title: 'Decorating Our Classroom (Trang trí lớp học)',
+            text: 'Before Teachers’ Day, our class worked together to decorate the room. We hung {bright} paper lanterns near the windows and covered the table with a {light blue} cloth. Minh drew {dark green} bamboo trees on the board, and everyone loved the colourful {pattern}!',
+            questions: [
+              { q: 'Why did the class decorate the room?', options: ['For New Year', 'Before Teachers’ Day', 'For Halloween'], ans: 1 },
+              { q: 'What colour was the tablecloth?', options: ['Light blue', 'Dark green', 'Purple'], ans: 0 }
+            ]
+          },
+          openPrompt: 'If you could paint your bedroom again, what colors and patterns would you choose? Why?',
+          writingPrompt: {
+            instruction: 'Viết đoạn văn 4-5 câu tả căn phòng mơ ước của em với các sắc thái màu sắc sinh động.',
+            starters: ['In my dream bedroom, the walls are ...', 'I would choose a ... bed because ...'],
+            wordBank: ['light blue', 'dark green', 'bright', 'pattern', 'peaceful', 'curtains', 'warm']
+          }
+        },
+        'B1': {
+          vocab: [
+            { word: 'vibrant', vn: 'sống động, rực rỡ', emoji: '🎆', sentence: 'Hoi An Ancient Town is famous for vibrant lanterns at night.' },
+            { word: 'pastel', vn: 'tông màu phấn dịu nhẹ', emoji: '🧁', sentence: 'Soft pastel colors make a study room feel calm.' },
+            { word: 'contrast', vn: 'sự tương phản', emoji: '☯️', sentence: 'Yellow text creates a strong contrast on a dark background.' },
+            { word: 'symbolize', vn: 'tượng trưng cho', emoji: '🕊️', sentence: 'In Vietnam, red symbolizes luck and celebration.' },
+            { word: 'shade', vn: 'sắc độ màu', emoji: '🎨', sentence: 'The sea changes into different shades of blue at sunset.' }
+          ],
+          story: {
+            title: 'How Colors Influence Our Feelings (Màu sắc và cảm xúc)',
+            text: 'Artists know that colors can change how people feel. Warm, {vibrant} colors like red and gold often {symbolize} energy, happiness, and good luck during Tet Festival. On the other hand, cool {pastel} shades of green and blue help students relax and focus better when reading.',
+            questions: [
+              { q: 'What do red and gold symbolize during Tet Festival?', options: ['Sadness and rain', 'Energy, happiness, and good luck', 'Cold winter weather'], ans: 1 },
+              { q: 'Which colors help students relax and focus when reading?', options: ['Cool pastel shades of green and blue', 'Neon red lights', 'Pitch black'], ans: 0 }
+            ]
+          },
+          openPrompt: 'What colors are popular during traditional festivals in Vietnam (like Tet or Mid-Autumn Festival)? What do they mean?',
+          writingPrompt: {
+            instruction: 'Viết đoạn văn 5-7 câu nói về ý nghĩa của màu sắc trong lễ hội truyền thống hoặc trong cuộc sống.',
+            starters: ['Colors make our world much more meaningful...', 'During Tet Festival in Vietnam, people love ... because ...', 'Personally, my favourite shade is ...'],
+            wordBank: ['vibrant', 'symbolize', 'luck', 'pastel', 'peaceful', 'lanterns', 'celebration']
+          }
+        }
+      },
+
+      numbers: {
+        'Pre-A1': {
+          vocab: [
+            { word: 'three', vn: 'số ba (3)', emoji: '3️⃣', sentence: 'I have three pencils.' },
+            { word: 'five', vn: 'số năm (5)', emoji: '🖐️', sentence: 'There are five stars.' },
+            { word: 'eight', vn: 'số tám (8)', emoji: '🎱', sentence: 'I am eight years old.' },
+            { word: 'ten', vn: 'số mười (10)', emoji: '🔟', sentence: 'Count from one to ten!' },
+            { word: 'twelve', vn: 'số mười hai (12)', emoji: '🕛', sentence: 'There are twelve crayons in the box.' }
+          ],
+          story: {
+            title: 'Birthday Party Count (Đếm quà sinh nhật)',
+            text: 'Today is my birthday! I am {eight} years old. Look at my cake with {eight} candles. I have {five} balloons and {ten} sweets for my friends!',
+            questions: [
+              { q: 'How old is the speaker?', options: ['Five', 'Eight', 'Ten'], ans: 1 },
+              { q: 'How many balloons are there?', options: ['Five', 'Three', 'Twelve'], ans: 0 }
+            ]
+          },
+          openPrompt: 'How old are you? How many people are there in your family?',
+          writingPrompt: {
+            instruction: 'Viết 2-3 câu có sử dụng chữ số tiếng Anh (tuổi của em, số đồ vật em có).',
+            starters: ['I am ... years old.', 'I have ... books.'],
+            wordBank: ['seven', 'eight', 'nine', 'ten', 'four', 'five', 'pencils']
+          }
+        },
+        'A1': {
+          vocab: [
+            { word: 'twenty', vn: 'hai mươi (20)', emoji: '2️⃣0️⃣', sentence: 'There are twenty desks in our classroom.' },
+            { word: 'thirty-five', vn: 'ba mươi lăm (35)', emoji: '🚌', sentence: 'Thirty-five students are on the school bus.' },
+            { word: 'fifty', vn: 'năm mươi (50)', emoji: '🪙', sentence: 'This storybook has fifty pages.' },
+            { word: 'first', vn: 'thứ nhất / đầu tiên', emoji: '🥇', sentence: 'Sunday is the first day of our holiday.' },
+            { word: 'hundred', vn: 'một trăm (100)', emoji: '💯', sentence: 'Grandpa has one hundred books on his shelf.' }
+          ],
+          story: {
+            title: 'Our Classroom Library (Thư viện góc lớp)',
+            text: 'Welcome to Class 4B! There are {thirty-five} students in our room. Our reading corner has one {hundred} colourful books! Every month, the student who reads {twenty} stories wins {first} prize.',
+            questions: [
+              { q: 'How many students are in Class 4B?', options: ['Twenty', 'Thirty-five', 'Fifty'], ans: 1 },
+              { q: 'How many books are in the reading corner?', options: ['One hundred', 'Twelve', 'Thirty'], ans: 0 }
+            ]
+          },
+          openPrompt: 'How many students, desks, and windows are there in your classroom?',
+          writingPrompt: {
+            instruction: 'Viết 3-4 câu giới thiệu lớp học của em bằng các con số tiếng Anh.',
+            starters: ['In my classroom, there are ... students.', 'We have ... desks and ... windows.'],
+            wordBank: ['twenty', 'thirty-five', 'forty', 'hundred', 'first', 'second', 'books']
+          }
+        },
+        'A2': {
+          vocab: [
+            { word: 'thousand', vn: 'một nghìn (1,000)', emoji: '🏔️', sentence: 'Fansipan Mountain is over three thousand meters high.' },
+            { word: 'half', vn: 'một nửa (1/2)', emoji: '🌗', sentence: 'We walked for half an hour to reach the museum.' },
+            { word: 'twice', vn: 'hai lần', emoji: '✌️', sentence: 'Remember to brush your teeth twice a day.' },
+            { word: 'pair', vn: 'một đôi / cặp', emoji: '👟', sentence: 'Mum bought me a new pair of sports shoes.' },
+            { word: 'dozen', vn: 'một tá (12 chiếc)', emoji: '🥚', sentence: 'We need a dozen eggs to bake three big cakes.' }
+          ],
+          story: {
+            title: 'Shopping for the School Picnic (Đi siêu thị chuẩn bị dã ngoại)',
+            text: 'Tomorrow our grade is having a picnic! Nam and his mum went to the supermarket for {half} an hour. They bought a {dozen} bananas, two bottles of juice, and a new {pair} of socks. Nam checked his bag {twice} so he would not forget anything.',
+            questions: [
+              { q: 'How long did Nam and his mum shop at the supermarket?', options: ['Two hours', 'Half an hour', 'Five minutes'], ans: 1 },
+              { q: 'How many bananas is "a dozen bananas"?', options: ['Six', 'Ten', 'Twelve'], ans: 2 }
+            ]
+          },
+          openPrompt: 'Tell me about your daily schedule using numbers and times (what time you wake up, how many lessons you study).',
+          writingPrompt: {
+            instruction: 'Viết 4-5 câu kể về thời gian biểu một ngày của em với giờ giấc và số lượng cụ thể.',
+            starters: ['Every morning, I wake up at ...', 'I have ... lessons at school.', 'I practice English ... a week.'],
+            wordBank: ['six thirty', 'half', 'twice', 'five', 'seven', 'pair', 'minutes']
+          }
+        },
+        'B1': {
+          vocab: [
+            { word: 'million', vn: 'một triệu', emoji: '🌍', sentence: 'Nearly one hundred million people live in Vietnam.' },
+            { word: 'percentage', vn: 'tỷ lệ phần trăm (%)', emoji: '📊', sentence: 'A high percentage of pupils enjoy learning with games.' },
+            { word: 'century', vn: 'thế kỷ (100 năm)', emoji: '⏳', sentence: 'Technology has changed rapidly in the twenty-first century.' },
+            { word: 'distance', vn: 'khoảng cách', emoji: '📏', sentence: 'The distance from my house to school is three kilometers.' },
+            { word: 'average', vn: 'trung bình', emoji: '⚖️', sentence: 'On average, children should sleep nine hours each night.' }
+          ],
+          story: {
+            title: 'Interesting Facts About Vietnam (Những con số thú vị về Việt Nam)',
+            text: 'Vietnam is a vibrant country in Southeast Asia with a population of about one hundred {million} people. The {distance} from North to South is over 1,650 kilometers! In the twenty-first {century}, a growing {percentage} of primary students can speak English confidently.',
+            questions: [
+              { q: 'What is the approximate population of Vietnam mentioned in the text?', options: ['Ten million', 'One hundred million', 'One thousand'], ans: 1 },
+              { q: 'How far is the distance from North to South Vietnam?', options: ['Over 1,650 kilometers', 'About 100 kilometers', '500 meters'], ans: 0 }
+            ]
+          },
+          openPrompt: 'Share some interesting numbers about your city, your school, or healthy habits (hours of sleep, glasses of water).',
+          writingPrompt: {
+            instruction: 'Viết một đoạn văn ngắn (5-7 câu) chia sẻ các con số thú vị về thói quen sống khỏe hoặc về đất nước/trường học của em.',
+            starters: ['Numbers help us understand healthy habits clearly...', 'On average, students should...', 'In my school, a large percentage of...'],
+            wordBank: ['average', 'distance', 'percentage', 'million', 'eight hours', 'twice', 'healthy']
+          }
+        }
+      },
+
+      adjectives: {
+        'Pre-A1': {
+          vocab: [
+            { word: 'big', vn: 'to lớn', emoji: '🐳', sentence: 'The whale is very big.' },
+            { word: 'small', vn: 'nhỏ bé', emoji: '🐜', sentence: 'An ant is very small.' },
+            { word: 'happy', vn: 'vui vẻ', emoji: '😄', sentence: 'She is a happy girl.' },
+            { word: 'tall', vn: 'cao', emoji: '🦒', sentence: 'My brother is tall.' },
+            { word: 'fast', vn: 'nhanh', emoji: '🚀', sentence: 'This red train is fast.' }
+          ],
+          story: {
+            title: 'Two Best Friends (Đôi bạn thân)',
+            text: 'Meet Leo and Mimi! Leo is a {big} dog, and Mimi is a {small} cat. Leo is very {fast}. They play in the yard and feel {happy}!',
+            questions: [
+              { q: 'Who is small?', options: ['Leo the dog', 'Mimi the cat', 'The elephant'], ans: 1 },
+              { q: 'How do Leo and Mimi feel?', options: ['Sad', 'Happy', 'Cold'], ans: 1 }
+            ]
+          },
+          openPrompt: 'Describe yourself or your pet using two adjectives (happy, tall, fast, cute)!',
+          writingPrompt: {
+            instruction: 'Viết 2-3 câu miêu tả người thân hoặc thú cưng bằng các tính từ đơn giản.',
+            starters: ['My dad/mum is ...', 'My pet is ... and ...'],
+            wordBank: ['big', 'small', 'tall', 'happy', 'fast', 'cute', 'kind']
+          }
+        },
+        'A1': {
+          vocab: [
+            { word: 'friendly', vn: 'thân thiện', emoji: '🤗', sentence: 'Our new English teacher is very friendly.' },
+            { word: 'clever', vn: 'thông minh, lanh lợi', emoji: '💡', sentence: 'Tuan is clever at Maths puzzles.' },
+            { word: 'funny', vn: 'vui tính, hài hước', emoji: '🤣', sentence: 'My grandpa tells funny stories.' },
+            { word: 'helpful', vn: 'hay giúp đỡ', emoji: '🧹', sentence: 'Lan is helpful because she cleans the board.' },
+            { word: 'brave', vn: 'dũng cảm', emoji: '🦸', sentence: 'Firefighters are strong and brave.' }
+          ],
+          story: {
+            title: 'My Best Friend Minh (Người bạn thân của em)',
+            text: 'Minh sits next to me in Class 3A. Everyone likes him because he is {friendly} and {helpful}. Whenever I forget my ruler, he shares his things with me. He is also {clever} and tells {funny} jokes at break time!',
+            questions: [
+              { q: 'Why does everyone like Minh?', options: ['Because he is angry', 'Because he is friendly and helpful', 'Because he sleeps in class'], ans: 1 },
+              { q: 'What does Minh do at break time?', options: ['Tells funny jokes', 'Goes home', 'Watches TV'], ans: 0 }
+            ]
+          },
+          openPrompt: 'Tell me about your best friend or your teacher. What are they like?',
+          writingPrompt: {
+            instruction: 'Viết 3-4 câu miêu tả tính cách của người bạn thân hoặc thầy/cô giáo của em.',
+            starters: ['My best friend is ...', 'He/She is very ... and ...', 'I like him/her because ...'],
+            wordBank: ['friendly', 'clever', 'helpful', 'funny', 'brave', 'kind', 'smile']
+          }
+        },
+        'A2': {
+          vocab: [
+            { word: 'hard-working', vn: 'chăm chỉ', emoji: '🐝', sentence: 'Hard-working students review new words every evening.' },
+            { word: 'creative', vn: 'sáng tạo', emoji: '🎨', sentence: 'Hoa is creative and makes toys from cardboard.' },
+            { word: 'generous', vn: 'hào phóng, rộng lượng', emoji: '🎁', sentence: 'It was generous of you to share your books.' },
+            { word: 'polite', vn: 'lịch sự, lễ phép', emoji: '🙇', sentence: 'Polite children always greet teachers warmly.' },
+            { word: 'peaceful', vn: 'yên bình', emoji: '🏡', sentence: 'My grandparents’ village is quiet and peaceful.' }
+          ],
+          story: {
+            title: 'A Visit to Grandma’s Village (Về thăm quê ngoại)',
+            text: 'Every summer, I stay in my grandma’s {peaceful} village by the river. The neighbours there are {polite} and {generous}—they often bring us fresh mangoes from their gardens. My cousin Hieu is {creative}; he showed me how to make a colourful kite from bamboo!',
+            questions: [
+              { q: 'What is Grandma’s village like?', options: ['Noisy and crowded', 'Peaceful by the river', 'Cold and snowy'], ans: 1 },
+              { q: 'What did creative cousin Hieu make?', options: ['A robot', 'A colourful bamboo kite', 'A chocolate cake'], ans: 1 }
+            ]
+          },
+          openPrompt: 'What good qualities make someone a great friend or a good student?',
+          writingPrompt: {
+            instruction: 'Viết đoạn văn 4-5 câu miêu tả một người em ngưỡng mộ hoặc một nơi chốn yên bình.',
+            starters: ['A person I really admire is ...', 'She/He is always ... and ...', 'For example, ...'],
+            wordBank: ['hard-working', 'creative', 'polite', 'generous', 'peaceful', 'kindness', 'always']
+          }
+        },
+        'B1': {
+          vocab: [
+            { word: 'enthusiastic', vn: 'nhiệt tình, hào hứng', emoji: '🌟', sentence: 'The audience gave an enthusiastic round of applause.' },
+            { word: 'patient', vn: 'kiên nhẫn', emoji: '🌱', sentence: 'Good teachers are patient when explaining grammar.' },
+            { word: 'curious', vn: 'ham học hỏi, tò mò khám phá', emoji: '🔭', sentence: 'Curious learners love asking questions about science.' },
+            { word: 'independent', vn: 'tự lập', emoji: '🎒', sentence: 'Preparing your own schoolbag makes you more independent.' },
+            { word: 'memorable', vn: 'đáng nhớ', emoji: '📸', sentence: 'Our camping trip in Da Lat was truly memorable.' }
+          ],
+          story: {
+            title: 'Becoming an Independent Learner (Trở thành người học tự lập)',
+            text: 'As primary students prepare for middle school, becoming {independent} and {curious} is very helpful. Instead of waiting for reminders, {enthusiastic} students organize their own timetables. Being {patient} with mistakes also turns every English lesson into a {memorable} adventure!',
+            questions: [
+              { q: 'What do enthusiastic students do instead of waiting for reminders?', options: ['Organize their own timetables', 'Skip homework', 'Lose their books'], ans: 0 },
+              { q: 'How should learners treat mistakes in English lessons?', options: ['Get upset and quit', 'Be patient with mistakes', 'Never speak aloud'], ans: 1 }
+            ]
+          },
+          openPrompt: 'Describe a memorable trip or event at your school using rich descriptive adjectives.',
+          writingPrompt: {
+            instruction: 'Viết một đoạn văn 5-7 câu kể về một kỷ niệm đáng nhớ ở trường hoặc phẩm chất của một học sinh giỏi.',
+            starters: ['One of my most memorable school days was ...', 'Everyone felt enthusiastic because ...', 'That experience taught me to be more ...'],
+            wordBank: ['memorable', 'enthusiastic', 'patient', 'curious', 'independent', 'proud', 'wonderful']
+          }
+        }
+      },
+
+      mixed: {
+        'Pre-A1': {
+          vocab: [
+            { word: 'sunny', vn: 'trời nắng đẹp', emoji: '☀️', sentence: 'It is a sunny morning.' },
+            { word: 'schoolbag', vn: 'cặp sách đi học', emoji: '🎒', sentence: 'My blue schoolbag is new.' },
+            { word: 'apple', vn: 'quả táo', emoji: '🍎', sentence: 'I eat two red apples.' },
+            { word: 'jump', vn: 'bật nhảy', emoji: '🐇', sentence: 'Three white rabbits jump.' },
+            { word: 'happy family', vn: 'gia đình hạnh phúc', emoji: '👨‍👩‍👧‍👦', sentence: 'I love my happy family.' }
+          ],
+          story: {
+            title: 'Ready for School! (Sẵn sàng đến trường)',
+            text: 'Good morning! It is a {sunny} day. I put two books and one red {apple} in my blue {schoolbag}. I wave goodbye to my {happy family}!',
+            questions: [
+              { q: 'What is the weather like?', options: ['Rainy', 'Sunny', 'Snowy'], ans: 1 },
+              { q: 'What food is inside the blue schoolbag?', options: ['One red apple', 'Five bananas', 'A cake'], ans: 0 }
+            ]
+          },
+          openPrompt: 'Tell me 3 things in your schoolbag today!',
+          writingPrompt: {
+            instruction: 'Viết 2-3 câu kể về buổi sáng đi học của em.',
+            starters: ['Today is ...', 'I have a ... schoolbag.', 'I love my ...'],
+            wordBank: ['sunny', 'schoolbag', 'apple', 'blue', 'books', 'school']
+          }
+        },
+        'A1': {
+          vocab: [
+            { word: 'picnic', vn: 'buổi dã ngoại', emoji: '🧺', sentence: 'We are having a picnic on the green grass.' },
+            { word: 'sandwich', vn: 'bánh mì kẹp', emoji: '🥪', sentence: 'Dad made four tasty sandwiches.' },
+            { word: 'fly a kite', vn: 'thả diều', emoji: '🪁', sentence: 'Look! Two boys are flying a colourful kite.' },
+            { word: 'orange juice', vn: 'nước cam ép', emoji: '🧃', sentence: 'Cold orange juice is delicious on hot days.' },
+            { word: 'laugh', vn: 'cười vang', emoji: '😆', sentence: 'The children laugh happily together.' }
+          ],
+          story: {
+            title: 'Sunday Park Adventure (Buổi dã ngoại ở công viên)',
+            text: 'On Sunday morning, four friends have a {picnic} under a big green tree. They eat tasty {sandwich} lunches and drink cool {orange juice}. After lunch, the wind blows, so they {fly a kite} shaped like a golden dragon!',
+            questions: [
+              { q: 'How many friends are having a picnic?', options: ['Two', 'Four', 'Ten'], ans: 1 },
+              { q: 'What shape is their colourful kite?', options: ['A blue fish', 'A golden dragon', 'A white bird'], ans: 1 }
+            ]
+          },
+          openPrompt: 'Describe a fun picnic! Where do you go, what do you eat, and what games do you play?',
+          writingPrompt: {
+            instruction: 'Viết 3-4 câu kể về một buổi đi công viên kết hợp màu sắc, con số và hoạt động.',
+            starters: ['On Sunday, my family goes to ...', 'We bring ... and ...', 'I like ... in the park.'],
+            wordBank: ['picnic', 'sandwiches', 'orange juice', 'fly a kite', 'green', 'four', 'happy']
+          }
+        },
+        'A2': {
+          vocab: [
+            { word: 'festival', vn: 'lễ hội', emoji: '🏮', sentence: 'Mid-Autumn Festival is full of bright lanterns.' },
+            { word: 'delicious', vn: 'ngon miệng', emoji: '🥮', sentence: 'Grandma gave us delicious mooncakes.' },
+            { word: 'costume', vn: 'trang phục biểu diễn', emoji: '🦁', sentence: 'The lion dancers wore red and gold costumes.' },
+            { word: 'celebrate', vn: 'tổ chức ăn mừng', emoji: '🎉', sentence: 'Hundreds of pupils gathered to celebrate.' },
+            { word: 'excited', vn: 'hào hứng, phấn khởi', emoji: '🤩', sentence: 'Everyone felt excited watching the drum show.' }
+          ],
+          story: {
+            title: 'Mid-Autumn Night at School (Đêm hội Trăng rằm ở trường)',
+            text: 'Last month, five hundred students gathered in the schoolyard to {celebrate} the Mid-Autumn {festival}. Everyone felt {excited} when ten dancers in bright red lion {costume} outfits jumped onto the stage! Afterwards, we shared {delicious} mooncakes under the full moon.',
+            questions: [
+              { q: 'How many students gathered in the schoolyard?', options: ['Fifty', 'Five hundred', 'Twenty'], ans: 1 },
+              { q: 'What were the ten dancers wearing?', options: ['Blue swimsuits', 'Bright red lion costumes', 'Winter coats'], ans: 1 }
+            ]
+          },
+          openPrompt: 'Tell me about your favourite festival at school or with your family!',
+          writingPrompt: {
+            instruction: 'Viết đoạn văn 4-5 câu kể về một lễ hội vui nhộn mà em đã tham gia.',
+            starters: ['My favourite festival is ...', 'During the festival, we wear ... and eat ...', 'I feel very excited because ...'],
+            wordBank: ['festival', 'celebrate', 'delicious', 'costume', 'excited', 'lanterns', 'colorful']
+          }
+        },
+        'B1': {
+          vocab: [
+            { word: 'journey', vn: 'chuyến hành trình', emoji: '🚆', sentence: 'The train journey along the coast offered stunning views.' },
+            { word: 'spectacular', vn: 'ngoạn mục, tuyệt đẹp', emoji: '🏞️', sentence: 'Ha Long Bay has thousands of spectacular limestone islands.' },
+            { word: 'traditional', vn: 'truyền thống', emoji: '🍜', sentence: 'Tourists love tasting traditional Vietnamese dishes.' },
+            { word: 'friendly locals', vn: 'người dân địa phương thân thiện', emoji: '👋', sentence: 'Friendly locals welcomed us with warm smiles.' },
+            { word: 'unforgettable', vn: 'không thể nào quên', emoji: '💖', sentence: 'Exploring the cave by boat was an unforgettable memory.' }
+          ],
+          story: {
+            title: 'A Summer Train Journey Across Vietnam',
+            text: 'Last July, twelve cousins and family members went on an {unforgettable} train {journey} to central Vietnam. Through the window, they admired {spectacular} turquoise beaches and green rice fields. In Da Nang, {friendly locals} introduced them to {traditional} noodles and handmade lanterns.',
+            questions: [
+              { q: 'How did the family travel to central Vietnam?', options: ['By airplane', 'By train', 'By bicycle'], ans: 1 },
+              { q: 'What did they admire through the train window?', options: ['Snowy mountains', 'Turquoise beaches and green rice fields', 'Tall skyscrapers only'], ans: 1 }
+            ]
+          },
+          openPrompt: 'If a foreign student visits your hometown in Vietnam, what places, colors, numbers, and activities would you introduce to them?',
+          writingPrompt: {
+            instruction: 'Viết đoạn văn (5-7 câu) giới thiệu quê hương Việt Nam hoặc một chuyến du lịch đáng nhớ kết hợp nhiều tính từ, con số, màu sắc và hoạt động.',
+            starters: ['Welcome to my beautiful hometown...', 'Visitors can enjoy spectacular views of...', 'People here are very friendly, and you should try...'],
+            wordBank: ['spectacular', 'traditional', 'friendly locals', 'unforgettable', 'journey', 'delicious', 'vibrant']
+          }
+        }
+      }
+    };
+
+    // =========================================================================
+    // 4. APPLICATION STATE & LOCAL STORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'happy_english_kids_hub_v1';
+
+    let state = {
+      studentName: 'Bạn Nhỏ',
+      avatar: '🦊',
+      level: 'Pre-A1',
+      topic: 'animals',
+      skill: 'listening',
+      streak: 0,
+      skillStars: {
+        listening: 0,
+        speaking: 0,
+        reading: 0,
+        writing: 0
+      },
+      customItems: [], // Teacher-added custom items: { id, level, topic, word, vn, emoji, sentence }
+      // Sub-mode states
+      listeningSubMode: 'cards', // 'cards' | 'story'
+      listeningIndex: 0,
+      listeningAnswered: false,
+      showTranscript: false,
+
+      speakingSubMode: 'pronounce', // 'pronounce' | 'openqa'
+      speakingIndex: 0,
+      isRecording: false,
+      lastTranscript: '',
+
+      readingSubMode: 'flashcards', // 'flashcards' | 'story'
+      flashcardIndex: 0,
+      flashcardFlipped: false,
+      readingQuizAnswers: {},
+
+      writingSubMode: 'builder', // 'scramble' | 'builder' | 'paragraph'
+      writingIndex: 0,
+      scrambleBuilt: [],
+      scramblePool: [],
+      builderBuilt: [],
+      builderPool: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          state.studentName = saved.studentName || 'Bạn Nhỏ';
+          state.avatar = saved.avatar || '🦊';
+          state.level = saved.level || 'Pre-A1';
+          state.topic = saved.topic || 'animals';
+          state.skill = saved.skill || 'listening';
+          state.streak = saved.streak || 0;
+          state.skillStars = saved.skillStars || { listening: 0, speaking: 0, reading: 0, writing: 0 };
+          state.customItems = Array.isArray(saved.customItems) ? saved.customItems : [];
+        }
+      } catch (e) {
+        console.warn('Could not load saved state');
+      }
+      syncDefaultSubModesForLevel();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          studentName: state.studentName,
+          avatar: state.avatar,
+          level: state.level,
+          topic: state.topic,
+          skill: state.skill,
+          streak: state.streak,
+          skillStars: state.skillStars,
+          customItems: state.customItems
+        }));
+      } catch (e) {}
+    }
+
+    function syncDefaultSubModesForLevel() {
+      const isHigher = (state.level === 'A2' || state.level === 'B1');
+      state.listeningSubMode = isHigher ? 'story' : 'cards';
+      state.writingSubMode = isHigher ? 'paragraph' : (state.level === 'Pre-A1' ? 'scramble' : 'builder');
+      state.listeningIndex = 0;
+      state.speakingIndex = 0;
+      state.flashcardIndex = 0;
+      state.writingIndex = 0;
+      state.readingQuizAnswers = {};
+      state.showTranscript = false;
+      prepareWritingPuzzle();
+    }
+
+    // Helper: Get active topic+level pack merged with any Teacher Custom Items
+    function getActivePack() {
+      const base = CURRICULUM[state.topic][state.level];
+      const teacherExtras = state.customItems.filter(
+        item => item.topic === state.topic && item.level === state.level
+      );
+      return {
+        vocab: [...teacherExtras, ...base.vocab],
+        story: base.story,
+        openPrompt: base.openPrompt,
+        writingPrompt: base.writingPrompt
+      };
+    }
+
+    function getTotalStars() {
+      const s = state.skillStars;
+      return (s.listening || 0) + (s.speaking || 0) + (s.reading || 0) + (s.writing || 0);
+    }
+
+    function awardStars(skillKey, count, message) {
+      state.skillStars[skillKey] = (state.skillStars[skillKey] || 0) + count;
+      state.streak += 1;
+      saveState();
+      playSound('correct');
+      updateHeaderAndStats();
+      showToast(`🎉 +${count} ⭐ ${message || 'Tuyệt vời lắm!'}`, 'success');
+    }
+
+    function recordWrongTry(message) {
+      state.streak = 0;
+      saveState();
+      playSound('wrong');
+      updateHeaderAndStats();
+      showToast(message || '💡 Gần đúng rồi, em thử lại nhé!', 'warn');
+    }
+
+    // =========================================================================
+    // 5. TOAST NOTIFICATIONS & HEADER RENDERERS
+    // =========================================================================
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const div = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-500 border-emerald-700 text-white',
+        warn: 'bg-amber-400 border-amber-600 text-slate-900',
+        info: 'bg-sky-500 border-sky-700 text-white'
+      };
+      div.className = `${colors[type] || colors.info} border-b-4 px-4 py-3 rounded-2xl shadow-xl font-extrabold text-sm sm:text-base transform transition-all duration-300 flex items-center gap-2`;
+      div.innerHTML = `<span>${msg}</span>`;
+      container.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        div.style.transform = 'translateY(-10px)';
+        setTimeout(() => div.remove(), 300);
+      }, 2700);
+    }
+
+    function updateHeaderAndStats() {
+      document.getElementById('headerStars').textContent = getTotalStars();
+      document.getElementById('headerStreak').textContent = `${state.streak} chuỗi đúng`;
+      document.getElementById('headerAvatar').textContent = state.avatar;
+      document.getElementById('headerStudentName').textContent = state.studentName;
+
+      // Update 4 Skill Mastery Bars (target milestone 30 stars per skill for full visual bar)
+      const s = state.skillStars;
+      document.getElementById('statListen').textContent = `${s.listening}⭐`;
+      document.getElementById('statSpeak').textContent = `${s.speaking}⭐`;
+      document.getElementById('statRead').textContent = `${s.reading}⭐`;
+      document.getElementById('statWrite').textContent = `${s.writing}⭐`;
+
+      document.getElementById('barListen').style.width = `${Math.min(100, Math.max(8, (s.listening / 30) * 100))}%`;
+      document.getElementById('barSpeak').style.width = `${Math.min(100, Math.max(8, (s.speaking / 30) * 100))}%`;
+      document.getElementById('barRead').style.width = `${Math.min(100, Math.max(8, (s.reading / 30) * 100))}%`;
+      document.getElementById('barWrite').style.width = `${Math.min(100, Math.max(8, (s.writing / 30) * 100))}%`;
+
+      const lvMeta = LEVELS.find(l => l.id === state.level);
+      const tpMeta = TOPICS.find(t => t.id === state.topic);
+      document.getElementById('levelBadgeDesc').textContent = `${lvMeta.icon} ${lvMeta.desc}`;
+      document.getElementById('activeContextPill').innerHTML = `${tpMeta.emoji} ${tpMeta.vn} (${tpMeta.name}) • Cấp độ <span class="text-sky-600">${lvMeta.id}</span>`;
+    }
+
+    function renderSelectors() {
+      // 1. Levels
+      const lvGrid = document.getElementById('levelSelectorGrid');
+      lvGrid.innerHTML = LEVELS.map(lv => {
+        const active = lv.id === state.level;
+        return `
+          <button onclick="selectLevel('${lv.id}')"
+            class="p-3 rounded-2xl text-left transition-all btn-3d border-2 ${
+              active
+                ? `bg-gradient-to-br ${lv.color} text-white border-transparent scale-[1.02]`
+                : 'bg-slate-50 hover:bg-white text-slate-700 border-slate-200'
+            }">
+            <div class="flex items-center justify-between">
+              <span class="font-kid text-lg font-extrabold">${lv.name}</span>
+              <span class="text-xl">${lv.icon}</span>
+            </div>
+            <div class="text-xs font-bold ${active ? 'text-white/95' : 'text-slate-500'}">${lv.vn}</div>
+          </button>
+        `;
+      }).join('');
+
+      // 2. Topics
+      const tpGrid = document.getElementById('topicSelectorGrid');
+      tpGrid.innerHTML = TOPICS.map(tp => {
+        const active = tp.id === state.topic;
+        return `
+          <button onclick="selectTopic('${tp.id}')"
+            class="p-3 rounded-2xl border-2 text-center card-bounce btn-3d ${active ? tp.activeBg : tp.bg}">
+            <div class="text-2xl sm:text-3xl mb-1">${tp.emoji}</div>
+            <div class="font-extrabold text-xs sm:text-sm leading-tight">${tp.name}</div>
+            <div class="text-[11px] font-bold opacity-85">${tp.vn}</div>
+          </button>
+        `;
+      }).join('');
+
+      // 3. Skills
+      const skGrid = document.getElementById('skillTabsGrid');
+      skGrid.innerHTML = SKILLS.map(sk => {
+        const active = sk.id === state.skill;
+        return `
+          <button onclick="selectSkill('${sk.id}')"
+            class="p-3.5 sm:p-4 rounded-2xl border-2 flex items-center gap-3 btn-3d transition-all ${
+              active ? `${sk.color} text-white scale-[1.02]` : `${sk.light} hover:bg-white`
+            }">
+            <span class="text-2xl sm:text-3xl">${sk.icon}</span>
+            <div class="text-left">
+              <div class="font-kid text-lg sm:text-xl font-extrabold leading-none">${sk.name}</div>
+              <div class="text-xs font-bold ${active ? 'text-white/90' : 'opacity-80'}">${sk.vn}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectLevel(lvId) {
+      playSound('click');
+      state.level = lvId;
+      syncDefaultSubModesForLevel();
+      saveState();
+      renderAll();
+    }
+
+    function selectTopic(tpId) {
+      playSound('click');
+      state.topic = tpId;
+      state.listeningIndex = 0;
+      state.speakingIndex = 0;
+      state.flashcardIndex = 0;
+      state.writingIndex = 0;
+      state.readingQuizAnswers = {};
+      state.showTranscript = false;
+      prepareWritingPuzzle();
+      saveState();
+      renderAll();
+    }
+
+    function selectSkill(skId) {
+      playSound('click');
+      closeVocabPopover();
+      stopSpeechRecognitionIfActive();
+      state.skill = skId;
+      if (skId === 'writing') prepareWritingPuzzle();
+      saveState();
+      renderAll();
+    }
+
+    function renderAll() {
+      updateHeaderAndStats();
+      renderSelectors();
+      renderWorkspace();
+    }
+
+    // =========================================================================
+    // 6. WORKSPACE ROUTER (4 SKILLS)
+    // =========================================================================
+    function renderWorkspace() {
+      const ws = document.getElementById('skillWorkspace');
+      if (state.skill === 'listening') {
+        renderListeningWorkspace(ws);
+      } else if (state.skill === 'speaking') {
+        renderSpeakingWorkspace(ws);
+      } else if (state.skill === 'reading') {
+        renderReadingWorkspace(ws);
+      } else if (state.skill === 'writing') {
+        renderWritingWorkspace(ws);
+      }
+    }
+
+    // =========================================================================
+    // 7. SKILL 1: LISTENING (KỸ NĂNG NGHE)
+    // =========================================================================
+    let currentListeningOptions = [];
+
+    function renderListeningWorkspace(ws) {
+      const pack = getActivePack();
+      const idx = state.listeningIndex % pack.vocab.length;
+      const target = pack.vocab[idx];
+
+      // Build 4 shuffled options for card quiz
+      const distractors = pack.vocab.filter((_, i) => i !== idx);
+      const shuffledDistractors = [...distractors].sort(() => Math.random() - 0.5).slice(0, 3);
+      currentListeningOptions = [target, ...shuffledDistractors].sort(() => Math.random() - 0.5);
+
+      const audioPromptText = (state.level === 'Pre-A1') ? target.word : target.sentence;
+
+      ws.innerHTML = `
+        <div class="space-y-6">
+          <!-- Mode Switcher Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-100 pb-4">
+            <div>
+              <h3 class="text-2xl font-extrabold text-sky-700 flex items-center gap-2">
+                🎧 Luyện Nghe Tinh Tai (Listening Adventure)
+              </h3>
+              <p class="text-xs sm:text-sm font-bold text-slate-500">
+                Bấm loa bình thường hoặc Loa Rùa Chậm 🐢 để nghe rõ từng từ nhé!
+              </p>
+            </div>
+            <div class="flex gap-2 bg-slate-100 p-1.5 rounded-2xl">
+              <button onclick="setListeningSubMode('cards')"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition ${state.listeningSubMode === 'cards' ? 'bg-sky-500 text-white shadow' : 'text-slate-600 hover:bg-white'}">
+                🃏 Nghe & Chọn Thẻ Từ
+              </button>
+              <button onclick="setListeningSubMode('story')"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition ${state.listeningSubMode === 'story' ? 'bg-sky-500 text-white shadow' : 'text-slate-600 hover:bg-white'}">
+                📻 Nghe Đoạn Truyện Ngắn
+              </button>
+            </div>
+          </div>
+
+          ${state.listeningSubMode === 'cards' ? `
+            <!-- CARD MATCHING LISTENING -->
+            <div class="bg-gradient-to-br from-sky-50 to-indigo-50 rounded-3xl p-5 sm:p-7 border-2 border-sky-200 text-center space-y-4">
+              <div class="inline-block bg-white px-4 py-1 rounded-full text-xs font-extrabold text-sky-700 border border-sky-200">
+                Câu hỏi ${idx + 1} / ${pack.vocab.length} • Cấp độ ${state.level}
+              </div>
+              <h4 class="text-lg sm:text-xl font-extrabold text-indigo-950">
+                ${state.level === 'Pre-A1' ? 'Nghe từ vựng và chạm vào thẻ hình đúng!' : 'Nghe câu tiếng Anh và chọn bức tranh phù hợp!'}
+              </h4>
+              <div class="flex flex-wrap justify-center gap-3 pt-1">
+                <button onclick="speakEnglish('${escapeQuotes(audioPromptText)}', 0.95)"
+                  class="bg-sky-500 hover:bg-sky-600 text-white font-extrabold px-6 py-3.5 rounded-2xl btn-3d text-base sm:text-lg flex items-center gap-2.5">
+                  <i class="fa-solid fa-volume-high text-xl"></i> Nghe Chuẩn (Normal 1.0x)
+                </button>
+                <button onclick="speakEnglish('${escapeQuotes(audioPromptText)}', 0.65)"
+                  class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-5 py-3.5 rounded-2xl btn-3d text-base flex items-center gap-2">
+                  🐢 Nghe Chậm (Slow 0.7x)
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              ${currentListeningOptions.map((opt, oIdx) => `
+                <button id="listenOpt_${oIdx}" onclick="checkListeningCardAnswer('${escapeQuotes(opt.word)}', '${escapeQuotes(target.word)}', ${oIdx}, '${escapeQuotes(target.sentence)}')"
+                  class="bg-white hover:bg-sky-50 border-4 border-slate-200 hover:border-sky-400 rounded-3xl p-5 text-center card-bounce btn-3d flex flex-col items-center justify-center gap-2">
+                  <span class="text-5xl sm:text-6xl mb-1">${opt.emoji}</span>
+                  <span class="font-kid text-xl font-extrabold text-indigo-900">${opt.word}</span>
+                  <span class="text-xs font-bold text-slate-500">${opt.vn}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <div id="listeningFeedbackBox" class="hidden bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="font-extrabold text-emerald-800 text-base">✅ Chính xác! Câu đầy đủ là:</div>
+                <div class="text-indigo-900 font-bold text-lg">"${target.sentence}"</div>
+              </div>
+              <button onclick="nextListeningCard()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-5 py-2.5 rounded-xl btn-3d">
+                Câu tiếp theo ➔
+              </button>
+            </div>
+          ` : `
+            <!-- STORY COMPREHENSION LISTENING -->
+            <div class="bg-gradient-to-r from-indigo-50 via-sky-50 to-cyan-50 rounded-3xl p-5 sm:p-6 border-2 border-sky-200 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span class="text-xs font-extrabold uppercase text-sky-600">🎧 Bài nghe hiểu theo chủ đề</span>
+                  <h4 class="text-xl sm:text-2xl font-extrabold text-indigo-900">${pack.story.title}</h4>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="speakEnglish('${escapeQuotes(cleanStoryTags(pack.story.text))}', 0.92)"
+                    class="bg-sky-500 hover:bg-sky-600 text-white font-extrabold px-4 py-2.5 rounded-2xl btn-3d text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-play"></i> Nghe Bài Truyện
+                  </button>
+                  <button onclick="speakEnglish('${escapeQuotes(cleanStoryTags(pack.story.text))}', 0.68)"
+                    class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-4 py-2.5 rounded-2xl btn-3d text-sm flex items-center gap-1.5">
+                    🐢 Nghe Chậm
+                  </button>
+                  <button onclick="window.speechSynthesis && window.speechSynthesis.cancel()"
+                    class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-3 py-2.5 rounded-2xl text-sm">
+                    ⏹ Dừng
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <button onclick="toggleListeningTranscript()" class="text-xs font-extrabold text-indigo-600 hover:underline flex items-center gap-1">
+                  <i class="fa-solid fa-eye"></i> ${state.showTranscript ? 'Ẩn lời thoại (Hide Transcript)' : 'Mở xem lời thoại hỗ trợ (Show Transcript)'}
+                </button>
+                ${state.showTranscript ? `
+                  <div class="mt-2 bg-white/90 p-4 rounded-2xl border border-sky-200 text-slate-700 font-semibold leading-relaxed">
+                    ${cleanStoryTags(pack.story.text)}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <h5 class="font-extrabold text-indigo-900 text-base">📝 Trả lời câu hỏi nghe hiểu (Answer the Questions):</h5>
+              ${pack.story.questions.map((qItem, qIdx) => `
+                <div class="bg-slate-50 rounded-2xl p-4 border-2 border-slate-200 space-y-2.5">
+                  <div class="font-extrabold text-slate-800">${qIdx + 1}. ${qItem.q}</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    ${qItem.options.map((opt, optIdx) => `
+                      <button id="lStoryQ_${qIdx}_${optIdx}"
+                        onclick="checkListeningStoryQ(${qIdx}, ${optIdx}, ${qItem.ans})"
+                        class="p-3 rounded-xl border-2 border-slate-200 bg-white hover:border-sky-400 font-bold text-sm text-left transition">
+                        <span class="inline-block w-6 h-6 rounded-full bg-sky-100 text-sky-800 text-center mr-1.5 text-xs leading-6 font-extrabold">${String.fromCharCode(65 + optIdx)}</span>
+                        ${opt}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function setListeningSubMode(mode) {
+      playSound('click');
+      state.listeningSubMode = mode;
+      renderWorkspace();
+    }
+
+    function toggleListeningTranscript() {
+      state.showTranscript = !state.showTranscript;
+      renderWorkspace();
+    }
+
+    function checkListeningCardAnswer(chosen, correct, btnIdx, fullSentence) {
+      const btn = document.getElementById(`listenOpt_${btnIdx}`);
+      if (chosen === correct) {
+        if (btn) {
+          btn.classList.remove('border-slate-200');
+          btn.classList.add('border-emerald-500', 'bg-emerald-50');
+        }
+        speakEnglish(fullSentence, 0.92);
+        awardStars('listening', 2, `Giỏi quá! "${correct}"`);
+        const fb = document.getElementById('listeningFeedbackBox');
+        if (fb) fb.classList.remove('hidden');
+      } else {
+        if (btn) {
+          btn.classList.remove('border-slate-200');
+          btn.classList.add('border-rose-400', 'bg-rose-50');
+        }
+        recordWrongTry('Chưa đúng rồi! Em bấm nút Loa nghe lại lần nữa nhé 🎧');
+      }
+    }
+
+    function nextListeningCard() {
+      playSound('click');
+      state.listeningIndex += 1;
+      renderWorkspace();
+    }
+
+    function checkListeningStoryQ(qIdx, chosenIdx, ansIdx) {
+      const btn = document.getElementById(`lStoryQ_${qIdx}_${chosenIdx}`);
+      if (!btn) return;
+      if (chosenIdx === ansIdx) {
+        btn.className = 'p-3 rounded-xl border-2 border-emerald-500 bg-emerald-100 text-emerald-900 font-extrabold text-sm text-left';
+        awardStars('listening', 3, 'Nghe hiểu xuất sắc!');
+      } else {
+        btn.className = 'p-3 rounded-xl border-2 border-rose-400 bg-rose-50 text-rose-800 font-bold text-sm text-left';
+        recordWrongTry('Nghe kỹ lại đoạn truyện để tìm đáp án đúng nhé!');
+      }
+    }
+
+    // =========================================================================
+    // 8. SKILL 2: SPEAKING (KỸ NĂNG NÓI + SPEECH RECOGNITION + GEMINI Q&A)
+    // =========================================================================
+    let recognitionInstance = null;
+
+    function stopSpeechRecognitionIfActive() {
+      if (recognitionInstance) {
+        try { recognitionInstance.stop(); } catch (e) {}
+        recognitionInstance = null;
+      }
+      state.isRecording = false;
+    }
+
+    function renderSpeakingWorkspace(ws) {
+      const pack = getActivePack();
+      const idx = state.speakingIndex % pack.vocab.length;
+      const item = pack.vocab[idx];
+      const targetText = (state.level === 'Pre-A1') ? item.word : item.sentence;
+
+      ws.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-100 pb-4">
+            <div>
+              <h3 class="text-2xl font-extrabold text-rose-600 flex items-center gap-2">
+                🎙️ Phòng Luyện Nói Tự Tin (Speaking Studio)
+              </h3>
+              <p class="text-xs sm:text-sm font-bold text-slate-500">
+                Nghe mẫu trước, sau đó nhấn Micro để đọc to rõ ràng và nhận sao thưởng!
+              </p>
+            </div>
+            <div class="flex gap-2 bg-slate-100 p-1.5 rounded-2xl">
+              <button onclick="setSpeakingSubMode('pronounce')"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition ${state.speakingSubMode === 'pronounce' ? 'bg-rose-500 text-white shadow' : 'text-slate-600 hover:bg-white'}">
+                🗣️ Luyện Phát Âm Mẫu Câu
+              </button>
+              <button onclick="setSpeakingSubMode('openqa')"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition ${state.speakingSubMode === 'openqa' ? 'bg-rose-500 text-white shadow' : 'text-slate-600 hover:bg-white'}">
+                💬 Trả Lời Câu Hỏi Mở (AI Coach)
+              </button>
+            </div>
+          </div>
+
+          ${state.speakingSubMode === 'pronounce' ? `
+            <!-- PRONUNCIATION SHADOWING -->
+            <div class="bg-gradient-to-br from-rose-50 via-amber-50 to-orange-50 rounded-3xl p-6 border-2 border-rose-200 text-center space-y-4">
+              <div class="flex justify-between items-center text-xs font-extrabold text-rose-700">
+                <span>Thẻ luyện nói ${idx + 1} / ${pack.vocab.length}</span>
+                <span>Nghĩa: ${item.vn}</span>
+              </div>
+              <div class="text-6xl">${item.emoji}</div>
+              <div class="space-y-1">
+                <p class="text-xs uppercase tracking-wider font-extrabold text-slate-400">Hãy đọc to câu/từ dưới đây:</p>
+                <h4 id="speakingTargetDisplay" class="font-kid text-2xl sm:text-4xl font-extrabold text-indigo-950 leading-snug">
+                  ${targetText}
+                </h4>
+                ${state.level === 'Pre-A1' ? `<p class="text-sm font-bold text-slate-500">Câu mở rộng: "${item.sentence}"</p>` : ''}
+              </div>
+
+              <!-- Listen & Record Buttons -->
+              <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button onclick="speakEnglish('${escapeQuotes(targetText)}', 0.9)"
+                  class="bg-sky-500 hover:bg-sky-600 text-white font-extrabold px-5 py-3 rounded-2xl btn-3d text-sm sm:text-base flex items-center gap-2">
+                  <i class="fa-solid fa-volume-high"></i> 1. Nghe Mẫu
+                </button>
+                <button onclick="speakEnglish('${escapeQuotes(targetText)}', 0.65)"
+                  class="bg-teal-500 hover:bg-teal-600 text-white font-extrabold px-4 py-3 rounded-2xl btn-3d text-sm flex items-center gap-1.5">
+                  🐢 Nghe Chậm
+                </button>
+                <button id="micActionBtn" onclick="startPronunciationRecording('${escapeQuotes(targetText)}')"
+                  class="bg-rose-500 hover:bg-rose-600 text-white font-extrabold px-6 py-3 rounded-2xl btn-3d text-sm sm:text-base flex items-center gap-2">
+                  <i class="fa-solid fa-microphone"></i> 2. Nhấn Để Nói
+                </button>
+              </div>
+
+              <!-- Result & Word-by-word Coloring Box -->
+              <div id="speakingResultBox" class="bg-white/90 rounded-2xl p-4 border-2 border-rose-100 max-w-xl mx-auto text-sm space-y-2">
+                <p class="text-slate-500 font-bold">🎙️ Kết quả nhận diện giọng nói của em sẽ hiện tại đây.</p>
+                <div class="pt-1">
+                  <button onclick="simulateSelfPronunciationSuccess('${escapeQuotes(targetText)}')"
+                    class="text-xs font-bold text-indigo-600 hover:underline">
+                    (Nếu máy tính trên lớp chưa gắn Micro: Nhấn vào đây sau khi em tự đọc to trước lớp để nhận Sao 🌟)
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex justify-between pt-2">
+                <button onclick="prevSpeakingCard()" class="bg-white hover:bg-slate-100 text-slate-700 font-extrabold px-4 py-2 rounded-xl border-2 border-slate-200 text-sm">
+                  ⬅ Câu trước
+                </button>
+                <button onclick="nextSpeakingCard()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-5 py-2 rounded-xl btn-3d text-sm">
+                  Câu tiếp theo ➔
+                </button>
+              </div>
+            </div>
+          ` : `
+            <!-- OPEN Q&A SPEAKING WITH AI FEEDBACK -->
+            <div class="bg-gradient-to-br from-rose-50 to-purple-50 rounded-3xl p-5 sm:p-6 border-2 border-rose-200 space-y-4">
+              <div class="flex items-start gap-3">
+                <div class="text-4xl">🦉</div>
+                <div class="flex-1">
+                  <div class="text-xs font-extrabold uppercase text-rose-600">Câu hỏi giao tiếp từ Cô Cú Mèo Owl</div>
+                  <h4 class="text-lg sm:text-2xl font-extrabold text-indigo-950 mt-0.5">${pack.openPrompt}</h4>
+                  <button onclick="speakEnglish('${escapeQuotes(pack.openPrompt)}', 0.9)" class="mt-2 text-xs font-extrabold bg-sky-100 hover:bg-sky-200 text-sky-800 px-3 py-1.5 rounded-xl">
+                    🔊 Nghe câu hỏi
+                  </button>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl p-4 border-2 border-purple-100 space-y-3">
+                <div class="text-xs font-extrabold text-slate-500">💡 Từ vựng gợi ý em có thể dùng khi nói:</div>
+                <div class="flex flex-wrap gap-2">
+                  ${pack.vocab.map(v => `
+                    <span onclick="speakEnglish('${escapeQuotes(v.word)}', 0.9)" class="cursor-pointer bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-3 py-1 rounded-full text-xs">
+                      ${v.emoji} ${v.word} (${v.vn})
+                    </span>
+                  `).join('')}
+                </div>
+
+                <div class="flex flex-wrap gap-2 pt-2">
+                  <button id="openMicBtn" onclick="startOpenSpeakingRecording()"
+                    class="bg-rose-500 hover:bg-rose-600 text-white font-extrabold px-5 py-2.5 rounded-2xl btn-3d text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-microphone"></i> Thu Âm Câu Trả Lời
+                  </button>
+                </div>
+
+                <textarea id="openSpeakingTranscript" rows="3"
+                  placeholder="Nội dung em nói sẽ hiện ở đây (hoặc em có thể gõ/chỉnh sửa câu trả lời rồi bấm Cô Giáo AI Nhận Xét)..."
+                  class="w-full p-3 rounded-xl border-2 border-slate-200 focus:border-rose-400 outline-none font-bold text-slate-800 text-sm"></textarea>
+
+                <button id="aiSpeakCheckBtn" onclick="evaluateOpenSpeakingWithAI()"
+                  class="bg-purple-600 hover:bg-purple-700 text-white font-extrabold px-5 py-3 rounded-2xl btn-3d text-sm flex items-center gap-2">
+                  ✨ Nhờ Cô Giáo AI Nhận Xét Câu Trả Lời
+                </button>
+              </div>
+
+              <div id="openSpeakingFeedback" class="hidden bg-white rounded-2xl p-4 border-2 border-emerald-300 space-y-2"></div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function setSpeakingSubMode(mode) {
+      stopSpeechRecognitionIfActive();
+      playSound('click');
+      state.speakingSubMode = mode;
+      renderWorkspace();
+    }
+
+    function nextSpeakingCard() {
+      stopSpeechRecognitionIfActive();
+      playSound('click');
+      state.speakingIndex += 1;
+      renderWorkspace();
+    }
+
+    function prevSpeakingCard() {
+      stopSpeechRecognitionIfActive();
+      playSound('click');
+      const pack = getActivePack();
+      state.speakingIndex = (state.speakingIndex - 1 + pack.vocab.length) % pack.vocab.length;
+      renderWorkspace();
+    }
+
+    function normalizeWords(str) {
+      return str.toLowerCase().replace(/[^a-z0-9\s']/g, '').trim().split(/\s+/).filter(Boolean);
+    }
+
+    function startPronunciationRecording(targetText) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const micBtn = document.getElementById('micActionBtn');
+      const resBox = document.getElementById('speakingResultBox');
+
+      if (!SpeechRec) {
+        if (resBox) {
+          resBox.innerHTML = `
+            <p class="text-amber-700 font-bold">⚠️ Trình duyệt hiện tại không bật nhận diện giọng nói trực tiếp. Em hãy đọc to rõ ràng 2 lần rồi bấm nút bên dưới nhé!</p>
+            <button onclick="simulateSelfPronunciationSuccess('${escapeQuotes(targetText)}')"
+              class="mt-2 bg-emerald-500 text-white font-extrabold px-4 py-2 rounded-xl btn-3d text-xs">
+              ✅ Em đã đọc to rõ ràng! Nhận Sao ⭐
+            </button>
+          `;
+        }
+        return;
+      }
+
+      if (state.isRecording) {
+        stopSpeechRecognitionIfActive();
+        return;
+      }
+
+      try {
+        recognitionInstance = new SpeechRec();
+        recognitionInstance.lang = 'en-US';
+        recognitionInstance.interimResults = false;
+        recognitionInstance.maxAlternatives = 1;
+
+        state.isRecording = true;
+        if (micBtn) {
+          micBtn.classList.add('mic-recording', 'bg-red-600');
+          micBtn.innerHTML = `<i class="fa-solid fa-circle-stop"></i> Đang nghe em nói...`;
+        }
+        if (resBox) {
+          resBox.innerHTML = `<p class="text-rose-600 font-extrabold animate-pulse">🎙️ Hãy đọc to: "${targetText}"...</p>`;
+        }
+
+        recognitionInstance.onresult = (event) => {
+          const spoken = event.results[0][0].transcript;
+          scoreSpokenPronunciation(spoken, targetText);
+        };
+
+        recognitionInstance.onerror = () => {
+          state.isRecording = false;
+          if (micBtn) {
+            micBtn.classList.remove('mic-recording', 'bg-red-600');
+            micBtn.innerHTML = `<i class="fa-solid fa-microphone"></i> 2. Nhấn Để Nói Lại`;
+          }
+          if (resBox) {
+            resBox.innerHTML = `
+              <p class="text-amber-700 font-bold">🎤 Chưa thu được âm thanh hoặc Micro đang bị chặn trong khung xem trước.</p>
+              <button onclick="simulateSelfPronunciationSuccess('${escapeQuotes(targetText)}')"
+                class="mt-2 bg-emerald-500 text-white font-extrabold px-4 py-2 rounded-xl btn-3d text-xs">
+                🌟 Xác nhận em đã tự đọc to câu này (+2 Sao)
+              </button>
+            `;
+          }
+        };
+
+        recognitionInstance.onend = () => {
+          state.isRecording = false;
+          if (micBtn) {
+            micBtn.classList.remove('mic-recording', 'bg-red-600');
+            micBtn.innerHTML = `<i class="fa-solid fa-microphone"></i> 2. Nhấn Để Nói`;
+          }
+        };
+
+        recognitionInstance.start();
+      } catch (err) {
+        state.isRecording = false;
+      }
+    }
+
+    function scoreSpokenPronunciation(spoken, targetText) {
+      const targetWords = normalizeWords(targetText);
+      const spokenWords = normalizeWords(spoken);
+      let matched = 0;
+
+      const highlightedHTML = targetText.split(/\s+/).map(rawWord => {
+        const clean = rawWord.toLowerCase().replace(/[^a-z0-9']/g, '');
+        const ok = spokenWords.includes(clean);
+        if (ok) matched++;
+        return `<span class="px-2 py-0.5 rounded-lg font-extrabold ${ok ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${rawWord}</span>`;
+      }).join(' ');
+
+      const accuracy = Math.round((matched / Math.max(1, targetWords.length)) * 100);
+      const resBox = document.getElementById('speakingResultBox');
+
+      if (resBox) {
+        resBox.innerHTML = `
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-slate-500">Máy nghe được: <span class="text-indigo-700 font-extrabold">"${spoken}"</span></div>
+            <div class="text-base leading-relaxed">${highlightedHTML}</div>
+            <div class="font-kid text-xl font-extrabold ${accuracy >= 60 ? 'text-emerald-600' : 'text-amber-600'}">
+              Độ chính xác: ${accuracy}% ${accuracy >= 80 ? '🌟 Xuất sắc!' : accuracy >= 50 ? '👍 Khá tốt!' : '💪 Cố lên nhé!'}
+            </div>
+          </div>
+        `;
+      }
+
+      if (accuracy >= 55) {
+        awardStars('speaking', accuracy >= 85 ? 3 : 2, `Phát âm đạt ${accuracy}%!`);
+      } else {
+        recordWrongTry('Em nghe lại mẫu chậm 🐢 rồi đọc rõ từng chữ màu cam nhé!');
+      }
+    }
+
+    function simulateSelfPronunciationSuccess(targetText) {
+      speakEnglish(targetText, 0.92);
+      awardStars('speaking', 2, 'Tự tin luyện nói rất đáng khen!');
+      const resBox = document.getElementById('speakingResultBox');
+      if (resBox) {
+        resBox.innerHTML = `<p class="text-emerald-700 font-extrabold">🎉 Tuyệt vời! Em đã hoàn thành lượt đọc to câu: "${targetText}" (+2 ⭐)</p>`;
+      }
+    }
+
+    function startOpenSpeakingRecording() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const btn = document.getElementById('openMicBtn');
+      const box = document.getElementById('openSpeakingTranscript');
+      if (!SpeechRec) {
+        showToast('Trình duyệt chưa mở Micro, em hãy gõ câu trả lời vào ô bên dưới nhé!', 'info');
+        return;
+      }
+      try {
+        const rec = new SpeechRec();
+        rec.lang = 'en-US';
+        btn.classList.add('mic-recording', 'bg-red-600');
+        btn.innerHTML = `<i class="fa-solid fa-circle-stop"></i> Đang thu âm...`;
+        rec.onresult = (e) => {
+          const text = e.results[0][0].transcript;
+          if (box) box.value = (box.value ? box.value + ' ' : '') + text;
+        };
+        rec.onend = () => {
+          btn.classList.remove('mic-recording', 'bg-red-600');
+          btn.innerHTML = `<i class="fa-solid fa-microphone"></i> Thu Âm Câu Trả Lời`;
+        };
+        rec.start();
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 9. GEMINI API HELPER WITH EXPONENTIAL BACKOFF + SMART FALLBACK
+    // =========================================================================
+    async function callGeminiJSON(systemPrompt, userPrompt, schema) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: schema
+        }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('API status ' + res.status);
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) return JSON.parse(text);
+        } catch (err) {
+          if (attempt === delays.length) return null;
+          await new Promise(r => setTimeout(r, delays[attempt]));
+        }
+      }
+      return null;
+    }
+
+    async function evaluateOpenSpeakingWithAI() {
+      const inputEl = document.getElementById('openSpeakingTranscript');
+      const fbEl = document.getElementById('openSpeakingFeedback');
+      const btn = document.getElementById('aiSpeakCheckBtn');
+      const answer = (inputEl?.value || '').trim();
+
+      if (answer.length < 3) {
+        showToast('Em hãy thu âm hoặc nhập ít nhất một câu trả lời ngắn nhé!', 'warn');
+        return;
+      }
+
+      const pack = getActivePack();
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Cô Giáo AI đang lắng nghe & nhận xét...`;
+      fbEl.classList.remove('hidden');
+      fbEl.innerHTML = `<p class="text-purple-700 font-bold animate-pulse">🦉 Cô Cú Mèo đang chấm bài nói của em...</p>`;
+
+      const schema = {
+        type: "OBJECT",
+        properties: {
+          praiseVN: { type: "STRING" },
+          tipVN: { type: "STRING" },
+          betterEnglish: { type: "STRING" },
+          stars: { type: "INTEGER" }
+        },
+        propertyOrdering: ["praiseVN", "tipVN", "betterEnglish", "stars"]
+      };
+
+      const sysPrompt = `You are a warm, encouraging Vietnamese primary school English teacher evaluating a ${state.level} student's spoken response. Keep feedback concise, cheerful, and kid-friendly.`;
+      const usrPrompt = `Question: "${pack.openPrompt}"\nStudent's spoken answer: "${answer}"\nProvide praise in Vietnamese (praiseVN), 1 gentle improvement tip in Vietnamese (tipVN), a natural model sentence in English appropriate for CEFR ${state.level} (betterEnglish), and stars from 2 to 4.`;
+
+      let result = await callGeminiJSON(sysPrompt, usrPrompt, schema);
+
+      if (!result) {
+        // Instant friendly local fallback if offline or no API key
+        const wordCount = normalizeWords(answer).length;
+        result = {
+          praiseVN: wordCount >= 5
+            ? `Cô khen em rất tự tin! Câu trả lời gồm ${wordCount} từ rất rõ ý và đúng chủ đề.`
+            : `Giỏi lắm! Em đã bước đầu trả lời được bằng tiếng Anh.`,
+          tipVN: `Để câu nói hay hơn ở cấp độ ${state.level}, em có thể nối thêm từ "because..." hoặc thêm tính từ miêu tả nhé!`,
+          betterEnglish: pack.vocab[0]?.sentence || answer,
+          stars: wordCount >= 6 ? 3 : 2
+        };
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = `✨ Nhờ Cô Giáo AI Nhận Xét Câu Trả Lời`;
+
+      const starsEarned = Math.min(4, Math.max(2, result.stars || 3));
+      awardStars('speaking', starsEarned, 'Hoàn thành phần Nói mở rộng!');
+
+      fbEl.innerHTML = `
+        <div class="space-y-2 text-sm">
+          <div class="font-extrabold text-emerald-700 text-base">🌟 Nhận xét của Cô Giáo AI (+${starsEarned} ⭐):</div>
+          <p class="font-bold text-slate-800">💖 <strong>Lời khen:</strong> ${result.praiseVN}</p>
+          <p class="font-semibold text-amber-800 bg-amber-50 p-2.5 rounded-xl border border-amber-200">💡 <strong>Gợi ý nâng cấp:</strong> ${result.tipVN}</p>
+          <div class="bg-sky-50 p-3 rounded-xl border border-sky-200 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold text-sky-700 block">🗣️ Câu mẫu gợi ý đọc theo:</span>
+              <span class="font-extrabold text-indigo-900">"${result.betterEnglish}"</span>
+            </div>
+            <button onclick="speakEnglish('${escapeQuotes(result.betterEnglish)}', 0.9)" class="bg-sky-500 text-white px-3 py-2 rounded-xl font-bold text-xs shrink-0">
+              🔊 Nghe
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. SKILL 3: READING (KỸ NĂNG ĐỌC - FLASHCARDS & INTERACTIVE STORY)
+    // =========================================================================
+    function renderReadingWorkspace(ws) {
+      const pack = getActivePack();
+      const idx = state.flashcardIndex % pack.vocab.length;
+      const card = pack.vocab[idx];
+
+      // Transform {word} in story into interactive clickable vocabulary spans
+      const formattedStoryHTML = pack.story.text.replace(/\{([^}]+)\}/g, (match, rawKey) => {
+        return `<span class="vocab-highlight" onclick="openVocabPopover(event, '${escapeQuotes(rawKey)}')">${rawKey} 🔊</span>`;
+      });
+
+      ws.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-100 pb-4">
+            <div>
+              <h3 class="text-2xl font-extrabold text-emerald-700 flex items-center gap-2">
+                📖 Thư Viện Đọc Hiểu Kỳ Diệu (Reading Explorer)
+              </h3>
+              <p class="text-xs sm:text-sm font-bold text-slate-500">
+                Khám phá thẻ từ Flashcard trước, sau đó đọc truyện và chạm vào các từ tô vàng để tra nghĩa nhanh!
+              </p>
+            </div>
+            <div class="flex gap-2 bg-slate-100 p-1.5 rounded-2xl">
+              <button onclick="setReadingSubMode('flashcards')"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition ${state.readingSubMode === 'flashcards' ? 'bg-emerald-500 text-white shadow' : 'text-slate-600 hover:bg-white'}">
+                🗂️ Thẻ Từ Vựng (Flashcards)
+              </button>
+              <button onclick="setReadingSubMode('story')"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition ${state.readingSubMode === 'story' ? 'bg-emerald-500 text-white shadow' : 'text-slate-600 hover:bg-white'}">
+                📚 Đọc Truyện & Giải Đố
+              </button>
+            </div>
+          </div>
+
+          ${state.readingSubMode === 'flashcards' ? `
+            <!-- 3D FLIP FLASHCARD EXPLORER -->
+            <div class="max-w-lg mx-auto space-y-4 text-center">
+              <div class="text-xs font-extrabold text-emerald-700">
+                Thẻ ${idx + 1} / ${pack.vocab.length} • Nhấn vào thẻ để lật mặt sau!
+              </div>
+
+              <div id="flashcardBox" onclick="toggleFlashcardFlip()"
+                class="perspective-1000 cursor-pointer h-72 w-full select-none ${state.flashcardFlipped ? 'flipped' : ''}">
+                <div class="flip-inner relative w-full h-full">
+                  <!-- Front -->
+                  <div class="flip-front absolute inset-0 bg-gradient-to-br from-emerald-50 to-teal-100 border-4 border-emerald-400 rounded-3xl shadow-lg flex flex-col items-center justify-center p-6">
+                    <span class="text-7xl mb-3">${card.emoji}</span>
+                    <h4 class="font-kid text-4xl font-extrabold text-indigo-950">${card.word}</h4>
+                    <p class="text-xs font-bold text-emerald-700 mt-3 bg-white/80 px-3 py-1 rounded-full">👆 Chạm để xem nghĩa & câu ví dụ</p>
+                  </div>
+                  <!-- Back -->
+                  <div class="flip-back absolute inset-0 bg-gradient-to-br from-amber-50 to-yellow-100 border-4 border-amber-400 rounded-3xl shadow-lg flex flex-col items-center justify-center p-6 space-y-2">
+                    <span class="text-4xl">${card.emoji}</span>
+                    <h4 class="font-kid text-3xl font-extrabold text-emerald-800">${card.vn}</h4>
+                    <p class="text-base font-bold text-indigo-900 bg-white/90 p-3 rounded-2xl border border-amber-200">
+                      "${card.sentence}"
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="prevFlashcard()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold px-4 py-2.5 rounded-2xl text-sm">
+                  ⬅ Thẻ trước
+                </button>
+                <button onclick="speakEnglish('${escapeQuotes(card.word)}. ${escapeQuotes(card.sentence)}', 0.9)"
+                  class="bg-sky-500 hover:bg-sky-600 text-white font-extrabold px-5 py-2.5 rounded-2xl btn-3d text-sm flex items-center gap-2">
+                  <i class="fa-solid fa-volume-high"></i> Nghe Từ & Câu
+                </button>
+                <button onclick="markFlashcardMastered()"
+                  class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-5 py-2.5 rounded-2xl btn-3d text-sm">
+                  ✅ Đã thuộc từ này (+1⭐) ➔
+                </button>
+              </div>
+            </div>
+          ` : `
+            <!-- INTERACTIVE READING PASSAGE & QUIZ -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-7 bg-gradient-to-br from-amber-50/70 via-white to-emerald-50/60 rounded-3xl p-5 sm:p-6 border-2 border-emerald-200 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 class="text-xl sm:text-2xl font-extrabold text-indigo-950">${pack.story.title}</h4>
+                  <button onclick="speakEnglish('${escapeQuotes(cleanStoryTags(pack.story.text))}', 0.88)"
+                    class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-3.5 py-2 rounded-xl btn-3d text-xs flex items-center gap-1.5">
+                    🔊 Đọc mẫu toàn bài
+                  </button>
+                </div>
+                <p class="text-xs font-bold text-amber-700 bg-amber-100/80 px-3 py-1.5 rounded-xl inline-block">
+                  💡 Mẹo: Chạm vào các từ <span class="underline">tô màu vàng</span> để nghe phát âm và xem nghĩa tiếng Việt!
+                </p>
+                <div class="text-lg sm:text-xl leading-relaxed font-semibold text-slate-800 bg-white p-4 sm:p-5 rounded-2xl border border-emerald-100 shadow-inner">
+                  ${formattedStoryHTML}
+                </div>
+              </div>
+
+              <!-- Comprehension Quiz -->
+              <div class="lg:col-span-5 space-y-3">
+                <h5 class="font-extrabold text-indigo-900 text-lg flex items-center gap-2">
+                  🧩 Câu Hỏi Đọc Hiểu
+                </h5>
+                ${pack.story.questions.map((q, qIdx) => `
+                  <div class="bg-slate-50 p-4 rounded-2xl border-2 border-slate-200 space-y-2">
+                    <div class="font-extrabold text-sm sm:text-base text-slate-800">${qIdx + 1}. ${q.q}</div>
+                    <div class="space-y-1.5">
+                      ${q.options.map((opt, optIdx) => `
+                        <button id="readQ_${qIdx}_${optIdx}"
+                          onclick="checkReadingQuiz(${qIdx}, ${optIdx}, ${q.ans})"
+                          class="w-full text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-emerald-400 font-bold text-xs sm:text-sm transition">
+                          <strong>${String.fromCharCode(65 + optIdx)}.</strong> ${opt}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function setReadingSubMode(mode) {
+      closeVocabPopover();
+      playSound('click');
+      state.readingSubMode = mode;
+      renderWorkspace();
+    }
+
+    function toggleFlashcardFlip() {
+      playSound('click');
+      state.flashcardFlipped = !state.flashcardFlipped;
+      const el = document.getElementById('flashcardBox');
+      if (el) el.classList.toggle('flipped', state.flashcardFlipped);
+    }
+
+    function prevFlashcard() {
+      playSound('click');
+      const pack = getActivePack();
+      state.flashcardFlipped = false;
+      state.flashcardIndex = (state.flashcardIndex - 1 + pack.vocab.length) % pack.vocab.length;
+      renderWorkspace();
+    }
+
+    function markFlashcardMastered() {
+      state.flashcardFlipped = false;
+      state.flashcardIndex += 1;
+      awardStars('reading', 1, 'Thuộc thêm 1 từ vựng mới!');
+      renderWorkspace();
+    }
+
+    function openVocabPopover(event, rawKey) {
+      event.stopPropagation();
+      const pack = getActivePack();
+      const keyLower = rawKey.toLowerCase();
+      const found = pack.vocab.find(v => v.word.toLowerCase() === keyLower || keyLower.includes(v.word.toLowerCase())) || {
+        word: rawKey,
+        vn: 'Từ khóa quan trọng trong bài',
+        emoji: '✨',
+        sentence: cleanStoryTags(pack.story.text)
+      };
+
+      const pop = document.getElementById('vocabPopover');
+      document.getElementById('popEmoji').textContent = found.emoji;
+      document.getElementById('popWord').textContent = found.word;
+      document.getElementById('popMeaning').textContent = `Nghĩa: ${found.vn}`;
+      document.getElementById('popExample').textContent = `"${found.sentence}"`;
+      document.getElementById('popSpeakBtn').onclick = () => speakEnglish(found.word, 0.9);
+
+      pop.classList.remove('hidden');
+      const rect = event.target.getBoundingClientRect();
+      const top = Math.min(window.innerHeight - 210, Math.max(16, rect.bottom + 8));
+      const left = Math.min(window.innerWidth - 300, Math.max(16, rect.left));
+      pop.style.top = `${top}px`;
+      pop.style.left = `${left}px`;
+
+      speakEnglish(found.word, 0.9);
+    }
+
+    function closeVocabPopover() {
+      const pop = document.getElementById('vocabPopover');
+      if (pop) pop.classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const pop = document.getElementById('vocabPopover');
+      if (pop && !pop.classList.contains('hidden') && !pop.contains(e.target) && !e.target.classList.contains('vocab-highlight')) {
+        pop.classList.add('hidden');
+      }
+    });
+
+    function checkReadingQuiz(qIdx, optIdx, ansIdx) {
+      const btn = document.getElementById(`readQ_${qIdx}_${optIdx}`);
+      if (!btn) return;
+      if (optIdx === ansIdx) {
+        btn.className = 'w-full text-left px-3.5 py-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-100 text-emerald-900 font-extrabold text-xs sm:text-sm';
+        if (!state.readingQuizAnswers[qIdx]) {
+          state.readingQuizAnswers[qIdx] = true;
+          awardStars('reading', 2, 'Đọc hiểu chính xác!');
+        }
+      } else {
+        btn.className = 'w-full text-left px-3.5 py-2.5 rounded-xl border-2 border-rose-400 bg-rose-50 text-rose-800 font-bold text-xs sm:text-sm';
+        recordWrongTry('Đọc kỹ lại câu chuyện bên trái để tìm thông tin nhé 📖');
+      }
+    }
+
+    // =========================================================================
+    // 11. SKILL 4: WRITING (SCRAMBLE, SENTENCE BUILDER & AI PARAGRAPH CHECK)
+    // =========================================================================
+    function prepareWritingPuzzle() {
+      const pack = getActivePack();
+      const item = pack.vocab[state.writingIndex % pack.vocab.length];
+
+      // Prepare Word Scramble letters (ignore spaces for clean kid letter tiles or keep spaces separate)
+      const cleanWord = item.word.toUpperCase();
+      const chars = cleanWord.split('').map((ch, idx) => ({ id: idx, ch }));
+      state.scrambleBuilt = [];
+      state.scramblePool = [...chars].sort(() => Math.random() - 0.5);
+
+      // Prepare Sentence Builder word tiles
+      const words = item.sentence.split(/\s+/).map((w, idx) => ({ id: idx, w }));
+      state.builderBuilt = [];
+      state.builderPool = [...words].sort(() => Math.random() - 0.5);
+    }
+
+    function renderWritingWorkspace(ws) {
+      const pack = getActivePack();
+      const idx = state.writingIndex % pack.vocab.length;
+      const item = pack.vocab[idx];
+
+      if (state.scramblePool.length === 0 && state.scrambleBuilt.length === 0) {
+        prepareWritingPuzzle();
+      }
+
+      ws.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-100 pb-4">
+            <div>
+              <h3 class="text-2xl font-extrabold text-amber-600 flex items-center gap-2">
+                ✍️ Xưởng Luyện Viết Sáng Tạo (Writing Workshop)
+              </h3>
+              <p class="text-xs sm:text-sm font-bold text-slate-500">
+                Ghép chữ cái, sắp xếp câu hoàn chỉnh hoặc viết đoạn văn ngắn có Cô Giáo AI sửa bài!
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 bg-slate-100 p-1.5 rounded-2xl">
+              <button onclick="setWritingSubMode('scramble')"
+                class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition ${state.writingSubMode === 'scramble' ? 'bg-amber-500 text-white shadow' : 'text-slate-600 hover:bg-white'}">
+                🔤 Ghép Chữ Cái
+              </button>
+              <button onclick="setWritingSubMode('builder')"
+                class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition ${state.writingSubMode === 'builder' ? 'bg-amber-500 text-white shadow' : 'text-slate-600 hover:bg-white'}">
+                🧱 Sắp Xếp Câu
+              </button>
+              <button onclick="setWritingSubMode('paragraph')"
+                class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition ${state.writingSubMode === 'paragraph' ? 'bg-amber-500 text-white shadow' : 'text-slate-600 hover:bg-white'}">
+                📝 Viết Đoạn Văn (AI Check)
+              </button>
+            </div>
+          </div>
+
+          ${state.writingSubMode === 'scramble' ? `
+            <!-- MODE 1: WORD SCRAMBLE -->
+            <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-3xl p-6 border-2 border-amber-200 text-center space-y-5 max-w-2xl mx-auto">
+              <div class="text-xs font-extrabold text-amber-700">Từ số ${idx + 1} / ${pack.vocab.length}</div>
+              <div class="text-6xl">${item.emoji}</div>
+              <div class="text-lg font-extrabold text-indigo-900">Nghĩa tiếng Việt: <span class="text-emerald-700">${item.vn}</span></div>
+              <button onclick="speakEnglish('${escapeQuotes(item.word)}', 0.85)" class="bg-sky-100 hover:bg-sky-200 text-sky-800 font-extrabold px-4 py-1.5 rounded-full text-xs">
+                🔊 Nghe gợi ý phát âm
+              </button>
+
+              <!-- Answer Slots -->
+              <div class="min-h-[64px] bg-white rounded-2xl p-3 border-2 border-dashed border-amber-400 flex flex-wrap items-center justify-center gap-2">
+                ${state.scrambleBuilt.length === 0
+                  ? `<span class="text-slate-400 text-sm font-bold">Chạm vào các chữ cái bên dưới theo đúng thứ tự...</span>`
+                  : state.scrambleBuilt.map((tile, bIdx) => `
+                    <button onclick="unpickScrambleChar(${bIdx})"
+                      class="min-w-[42px] h-11 px-2.5 rounded-xl bg-indigo-600 text-white font-kid text-xl font-extrabold btn-3d">
+                      ${tile.ch === ' ' ? '␣' : tile.ch}
+                    </button>
+                  `).join('')}
+              </div>
+
+              <!-- Pool Letters -->
+              <div class="flex flex-wrap items-center justify-center gap-2">
+                ${state.scramblePool.map((tile, pIdx) => `
+                  <button onclick="pickScrambleChar(${pIdx})"
+                    class="min-w-[44px] h-12 px-3 rounded-xl bg-amber-300 hover:bg-amber-400 text-amber-950 font-kid text-xl font-extrabold btn-3d">
+                    ${tile.ch === ' ' ? '␣ (Cách)' : tile.ch}
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="flex justify-center gap-3 pt-2">
+                <button onclick="prepareWritingPuzzle(); renderWorkspace();" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-sm">
+                  🔄 Xáo lại
+                </button>
+                <button onclick="checkScrambleWord('${escapeQuotes(item.word)}')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-6 py-2.5 rounded-xl btn-3d text-sm">
+                  ✅ Kiểm Tra Chính Tả
+                </button>
+                <button onclick="nextWritingPuzzle()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-4 py-2.5 rounded-xl btn-3d text-sm">
+                  Từ tiếp ➔
+                </button>
+              </div>
+            </div>
+          ` : state.writingSubMode === 'builder' ? `
+            <!-- MODE 2: SENTENCE BUILDER -->
+            <div class="bg-gradient-to-br from-amber-50 to-sky-50 rounded-3xl p-6 border-2 border-amber-200 space-y-5 max-w-3xl mx-auto">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-amber-700">Câu số ${idx + 1} / ${pack.vocab.length}</span>
+                <button onclick="speakEnglish('${escapeQuotes(item.sentence)}', 0.85)" class="bg-sky-500 text-white font-bold px-3.5 py-1.5 rounded-xl text-xs btn-3d">
+                  🔊 Nghe câu mẫu gợi ý
+                </button>
+              </div>
+
+              <div class="text-center space-y-1">
+                <div class="text-5xl">${item.emoji}</div>
+                <p class="text-sm font-bold text-slate-600">Hãy sắp xếp các thẻ từ thành câu hoàn chỉnh (chú ý từ viết hoa đầu câu và dấu chấm cuối câu):</p>
+                <p class="text-xs font-extrabold text-emerald-700">Gợi ý từ khóa: ${item.word} (${item.vn})</p>
+              </div>
+
+              <!-- Built Sentence Area -->
+              <div class="min-h-[74px] bg-white rounded-2xl p-4 border-2 border-dashed border-indigo-300 flex flex-wrap items-center gap-2">
+                ${state.builderBuilt.length === 0
+                  ? `<span class="text-slate-400 text-sm font-bold">Chạm vào từng từ bên dưới để xếp thành câu...</span>`
+                  : state.builderBuilt.map((tile, bIdx) => `
+                    <button onclick="unpickBuilderWord(${bIdx})"
+                      class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white font-extrabold text-sm sm:text-base btn-3d">
+                      ${tile.w}
+                    </button>
+                  `).join('')}
+              </div>
+
+              <!-- Shuffled Word Tiles -->
+              <div class="flex flex-wrap justify-center gap-2.5">
+                ${state.builderPool.map((tile, pIdx) => `
+                  <button onclick="pickBuilderWord(${pIdx})"
+                    class="px-4 py-2.5 rounded-xl bg-amber-200 hover:bg-amber-300 text-amber-950 font-extrabold text-sm sm:text-base btn-3d">
+                    ${tile.w}
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="flex flex-wrap justify-center gap-3 pt-2">
+                <button onclick="prepareWritingPuzzle(); renderWorkspace();" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-sm">
+                  🔄 Làm lại
+                </button>
+                <button onclick="checkBuilderSentence('${escapeQuotes(item.sentence)}')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-6 py-2.5 rounded-xl btn-3d text-sm">
+                  ✅ Kiểm Tra Câu
+                </button>
+                <button onclick="nextWritingPuzzle()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-4 py-2.5 rounded-xl btn-3d text-sm">
+                  Câu tiếp ➔
+                </button>
+              </div>
+            </div>
+          ` : `
+            <!-- MODE 3: GUIDED PARAGRAPH WRITING + AI TEACHER CHECK -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-5 bg-amber-50 rounded-3xl p-5 border-2 border-amber-200 space-y-4">
+                <div class="inline-block bg-amber-200 text-amber-900 font-extrabold px-3 py-1 rounded-full text-xs">
+                  Đề bài Viết • Cấp độ ${state.level}
+                </div>
+                <h4 class="text-lg font-extrabold text-indigo-950">${pack.writingPrompt.instruction}</h4>
+
+                <div class="space-y-1.5">
+                  <div class="text-xs font-extrabold uppercase text-amber-800">🚀 Mẫu câu mở đầu gợi ý (Click để chèn):</div>
+                  <div class="flex flex-col gap-1.5">
+                    ${pack.writingPrompt.starters.map(st => `
+                      <button onclick="insertWritingHelper('${escapeQuotes(st)} ')"
+                        class="text-left bg-white hover:bg-amber-100 px-3 py-2 rounded-xl border border-amber-200 text-xs font-bold text-indigo-900 transition">
+                        ➕ "${st}"
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="text-xs font-extrabold uppercase text-amber-800">🎒 Ngân hàng từ vựng (Word Bank):</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${pack.writingPrompt.wordBank.map(wb => `
+                      <button onclick="insertWritingHelper('${escapeQuotes(wb)} ')"
+                        class="bg-white hover:bg-emerald-100 border border-amber-300 px-2.5 py-1 rounded-lg text-xs font-extrabold text-slate-700">
+                        ${wb}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 space-y-4">
+                <textarea id="studentEssayInput" rows="6"
+                  placeholder="Em hãy viết bài tiếng Anh của mình vào đây nhé..."
+                  oninput="updateEssayWordCount()"
+                  class="w-full p-4 rounded-3xl border-4 border-indigo-100 focus:border-amber-400 outline-none font-semibold text-base sm:text-lg text-slate-800 leading-relaxed shadow-inner"></textarea>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <span id="essayWordCount" class="text-xs font-extrabold text-slate-500">Số từ đã viết: 0 từ</span>
+                  <button id="aiWriteCheckBtn" onclick="evaluateWritingWithAI()"
+                    class="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-extrabold px-6 py-3 rounded-2xl btn-3d text-sm sm:text-base flex items-center gap-2">
+                    👩‍🏫 Chấm Bài Thông Minh (AI Teacher Check) ✨
+                  </button>
+                </div>
+
+                <div id="writingAIFeedbackBox" class="hidden bg-white rounded-3xl p-5 border-4 border-emerald-200 space-y-3 shadow-md"></div>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function setWritingSubMode(mode) {
+      playSound('click');
+      state.writingSubMode = mode;
+      prepareWritingPuzzle();
+      renderWorkspace();
+    }
+
+    function pickScrambleChar(pIdx) {
+      playSound('click');
+      const item = state.scramblePool.splice(pIdx, 1)[0];
+      if (item) state.scrambleBuilt.push(item);
+      renderWorkspace();
+    }
+
+    function unpickScrambleChar(bIdx) {
+      playSound('click');
+      const item = state.scrambleBuilt.splice(bIdx, 1)[0];
+      if (item) state.scramblePool.push(item);
+      renderWorkspace();
+    }
+
+    function checkScrambleWord(targetWord) {
+      const built = state.scrambleBuilt.map(t => t.ch).join('');
+      if (built.toLowerCase() === targetWord.toLowerCase()) {
+        speakEnglish(targetWord, 0.9);
+        awardStars('writing', 2, `Ghép từ "${targetWord}" chuẩn xác!`);
+        setTimeout(() => nextWritingPuzzle(), 1100);
+      } else {
+        recordWrongTry('Thứ tự chữ cái chưa đúng, em chạm vào chữ cái để đổi lại nhé!');
+      }
+    }
+
+    function pickBuilderWord(pIdx) {
+      playSound('click');
+      const item = state.builderPool.splice(pIdx, 1)[0];
+      if (item) state.builderBuilt.push(item);
+      renderWorkspace();
+    }
+
+    function unpickBuilderWord(bIdx) {
+      playSound('click');
+      const item = state.builderBuilt.splice(bIdx, 1)[0];
+      if (item) state.builderPool.push(item);
+      renderWorkspace();
+    }
+
+    function checkBuilderSentence(targetSentence) {
+      const built = state.builderBuilt.map(t => t.w).join(' ').trim();
+      if (built === targetSentence.trim()) {
+        speakEnglish(targetSentence, 0.9);
+        awardStars('writing', 3, 'Sắp xếp câu hoàn hảo!');
+        setTimeout(() => nextWritingPuzzle(), 1300);
+      } else {
+        recordWrongTry('Câu chưa đúng trật tự rồi! Bấm nút "Nghe câu mẫu gợi ý" để kiểm tra nhé.');
+      }
+    }
+
+    function nextWritingPuzzle() {
+      playSound('click');
+      state.writingIndex += 1;
+      prepareWritingPuzzle();
+      renderWorkspace();
+    }
+
+    function insertWritingHelper(snippet) {
+      playSound('click');
+      const box = document.getElementById('studentEssayInput');
+      if (!box) return;
+      box.value = box.value + snippet;
+      box.focus();
+      updateEssayWordCount();
+    }
+
+    function updateEssayWordCount() {
+      const box = document.getElementById('studentEssayInput');
+      const counter = document.getElementById('essayWordCount');
+      if (!box || !counter) return;
+      const count = box.value.trim() ? box.value.trim().split(/\s+/).length : 0;
+      counter.textContent = `Số từ đã viết: ${count} từ`;
+    }
+
+    async function evaluateWritingWithAI() {
+      const box = document.getElementById('studentEssayInput');
+      const fb = document.getElementById('writingAIFeedbackBox');
+      const btn = document.getElementById('aiWriteCheckBtn');
+      const essay = (box?.value || '').trim();
+
+      if (essay.length < 5) {
+        showToast('Em hãy viết ít nhất 1-2 câu tiếng Anh trước khi chấm bài nhé!', 'warn');
+        return;
+      }
+
+      const pack = getActivePack();
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Cô Giáo AI đang đọc và sửa bài...`;
+      fb.classList.remove('hidden');
+      fb.innerHTML = `<p class="text-amber-700 font-extrabold animate-pulse">✍️ Đang kiểm tra chính tả, ngữ pháp và từ vựng cho em...</p>`;
+
+      const schema = {
+        type: "OBJECT",
+        properties: {
+          praiseVN: { type: "STRING" },
+          grammarFixesVN: { type: "STRING" },
+          correctedEnglish: { type: "STRING" },
+          stars: { type: "INTEGER" }
+        },
+        propertyOrdering: ["praiseVN", "grammarFixesVN", "correctedEnglish", "stars"]
+      };
+
+      const sysPrompt = `You are a caring, expert Vietnamese primary school English teacher grading a CEFR ${state.level} student's short writing on the topic "${state.topic}". Always encourage the child in friendly Vietnamese ("Cô khen em..."), gently explain 1-2 spelling/grammar improvements in Vietnamese, and show a polished version appropriate for ${state.level}.`;
+      const usrPrompt = `Writing prompt: "${pack.writingPrompt.instruction}"\nTarget word bank: ${pack.writingPrompt.wordBank.join(', ')}\nStudent's writing:\n"${essay}"`;
+
+      let result = await callGeminiJSON(sysPrompt, usrPrompt, schema);
+
+      if (!result) {
+        // Local pedagogical fallback analyzer
+        const words = normalizeWords(essay);
+        const usedBank = pack.writingPrompt.wordBank.filter(w => essay.toLowerCase().includes(w.toLowerCase()));
+        const startsWithCap = /^[A-Z]/.test(essay);
+        const endsWithDot = /[.!?]$/.test(essay);
+        const tips = [];
+        if (!startsWithCap) tips.push('Nhớ viết hoa chữ cái đầu câu nhé.');
+        if (!endsWithDot) tips.push('Nhớ đặt dấu chấm (.) ở cuối câu.');
+        if (usedBank.length === 0) tips.push(`Em có thể thêm các từ trong Word Bank như "${pack.writingPrompt.wordBank.slice(0, 2).join(', ')}" để bài sinh động hơn.`);
+        if (tips.length === 0) tips.push('Câu văn rõ ràng, đúng chủ đề và trình bày rất sạch đẹp!');
+
+        let fixed = essay.charAt(0).toUpperCase() + essay.slice(1);
+        if (!/[.!?]$/.test(fixed)) fixed += '.';
+
+        result = {
+          praiseVN: `Cô khen em đã viết được ${words.length} từ tiếng Anh${usedBank.length ? ` và sử dụng tốt từ vựng (${usedBank.join(', ')})` : ''}!`,
+          grammarFixesVN: tips.join(' '),
+          correctedEnglish: fixed,
+          stars: words.length >= 12 ? 4 : 3
+        };
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = `👩‍🏫 Chấm Bài Thông Minh (AI Teacher Check) ✨`;
+
+      const starsEarned = Math.min(5, Math.max(2, result.stars || 3));
+      awardStars('writing', starsEarned, 'Hoàn thành bài luyện Viết!');
+
+      fb.innerHTML = `
+        <div class="space-y-3 text-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-kid text-xl font-extrabold text-emerald-700">🎉 Phiếu Nhận Xét Của Cô Giáo AI</span>
+            <span class="bg-amber-100 text-amber-800 font-extrabold px-3 py-1 rounded-full">+${starsEarned} ⭐</span>
+          </div>
+          <p class="font-bold text-slate-800">🌟 <strong>Ưu điểm:</strong> ${result.praiseVN}</p>
+          <div class="bg-amber-50 p-3 rounded-2xl border border-amber-200 text-amber-900 font-semibold">
+            ✏️ <strong>Góp ý nhẹ nhàng:</strong> ${result.grammarFixesVN}
+          </div>
+          <div class="bg-emerald-50 p-3.5 rounded-2xl border border-emerald-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold text-emerald-700 block">✨ Bài viết hoàn chỉnh gợi ý:</span>
+              <p class="font-extrabold text-indigo-950 text-base mt-0.5">"${result.correctedEnglish}"</p>
+            </div>
+            <button onclick="speakEnglish('${escapeQuotes(result.correctedEnglish)}', 0.9)" class="bg-emerald-600 text-white px-3.5 py-2 rounded-xl font-bold text-xs">
+              🔊 Nghe bài viết
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 12. MODALS: STUDENT PROFILE, PRINTABLE CERTIFICATE & TEACHER STUDIO
+    // =========================================================================
+    let tempSelectedAvatar = '🦊';
+
+    function openProfileModal() {
+      playSound('click');
+      tempSelectedAvatar = state.avatar;
+      document.getElementById('inputStudentName').value = state.studentName;
+      renderAvatarGrid();
+      document.getElementById('profileModal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.add('hidden');
+    }
+
+    function renderAvatarGrid() {
+      const grid = document.getElementById('avatarPickerGrid');
+      grid.innerHTML = AVATARS.map(av => `
+        <button onclick="pickTempAvatar('${av}')"
+          class="text-3xl p-2 rounded-2xl border-2 transition ${av === tempSelectedAvatar ? 'bg-indigo-100 border-indigo-500 scale-110' : 'bg-slate-50 border-slate-200 hover:bg-white'}">
+          ${av}
+        </button>
+      `).join('');
+    }
+
+    function pickTempAvatar(av) {
+      playSound('click');
+      tempSelectedAvatar = av;
+      renderAvatarGrid();
+    }
+
+    function saveStudentProfile() {
+      const nameVal = document.getElementById('inputStudentName').value.trim();
+      state.studentName = nameVal || 'Bạn Nhỏ';
+      state.avatar = tempSelectedAvatar;
+      saveState();
+      updateHeaderAndStats();
+      closeProfileModal();
+      playSound('correct');
+      showToast(`Xin chào ${state.avatar} ${state.studentName}! Chúc em học thật vui!`, 'success');
+    }
+
+    // Certificate Modal
+    function openCertificateModal() {
+      playSound('click');
+      const total = getTotalStars();
+      let rank = 'Tân Binh Tiếng Anh Đáng Yêu 🌱';
+      if (total >= 80) rank = 'Siêu Sao Tiếng Anh Toàn Diện 👑';
+      else if (total >= 40) rank = 'Nhà Vô Địch 4 Kỹ Năng Nhí 🏆';
+      else if (total >= 15) rank = 'Nhà Thám Hiểm Tiếng Anh Chăm Ngoan 🌟';
+
+      document.getElementById('certAvatar').textContent = state.avatar;
+      document.getElementById('certName').textContent = state.studentName;
+      document.getElementById('certRankTitle').textContent = `Danh hiệu: ${rank}`;
+      document.getElementById('certListen').textContent = `${state.skillStars.listening} ⭐`;
+      document.getElementById('certSpeak').textContent = `${state.skillStars.speaking} ⭐`;
+      document.getElementById('certRead').textContent = `${state.skillStars.reading} ⭐`;
+      document.getElementById('certWrite').textContent = `${state.skillStars.writing} ⭐`;
+      document.getElementById('certTotalStars').textContent = `${total} ⭐`;
+
+      const now = new Date();
+      document.getElementById('certDate').textContent = `Ngày cấp: ${now.toLocaleDateString('vi-VN')}`;
+      document.getElementById('certificateModal').classList.remove('hidden');
+    }
+
+    function closeCertificateModal() {
+      document.getElementById('certificateModal').classList.add('hidden');
+    }
+
+    function copyProgressSummary() {
+      const summary = `🌟 KẾT QUẢ HỌC TIẾNG ANH - HAPPY ENGLISH KIDS HUB 🌟\nHọc sinh: ${state.avatar} ${state.studentName}\nCấp độ đang luyện: ${state.level}\nTổng số sao: ${getTotalStars()} ⭐ (Nghe: ${state.skillStars.listening}⭐ | Nói: ${state.skillStars.speaking}⭐ | Đọc: ${state.skillStars.reading}⭐ | Viết: ${state.skillStars.writing}⭐)`;
+      const ta = document.createElement('textarea');
+      ta.value = summary;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('📋 Đã sao chép phiếu điểm để gửi cho Cô/Thầy hoặc Bố/Mẹ!', 'success');
+      } catch (e) {
+        showToast('Không thể sao chép tự động.', 'warn');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Teacher Studio Modal
+    function openTeacherModal() {
+      playSound('click');
+      document.getElementById('tLevel').value = state.level;
+      document.getElementById('tTopic').value = state.topic;
+      renderTeacherCustomList();
+      document.getElementById('teacherModal').classList.remove('hidden');
+    }
+
+    function closeTeacherModal() {
+      document.getElementById('teacherModal').classList.add('hidden');
+    }
+
+    function addTeacherCustomItem() {
+      const level = document.getElementById('tLevel').value;
+      const topic = document.getElementById('tTopic').value;
+      const word = document.getElementById('tWord').value.trim();
+      const emoji = document.getElementById('tEmoji').value.trim() || '⭐';
+      const vn = document.getElementById('tMeaning').value.trim();
+      const sentence = document.getElementById('tSentence').value.trim();
+
+      if (!word || !vn || !sentence) {
+        showToast('Thầy/Cô vui lòng nhập đủ Từ vựng, Nghĩa tiếng Việt và Câu ví dụ nhé!', 'warn');
+        return;
+      }
+
+      state.customItems.unshift({
+        id: Date.now(),
+        level,
+        topic,
+        word,
+        vn,
+        emoji,
+        sentence
+      });
+      saveState();
+
+      document.getElementById('tWord').value = '';
+      document.getElementById('tEmoji').value = '';
+      document.getElementById('tMeaning').value = '';
+      document.getElementById('tSentence').value = '';
+
+      state.level = level;
+      state.topic = topic;
+      prepareWritingPuzzle();
+      renderTeacherCustomList();
+      renderAll();
+      playSound('correct');
+      showToast(`Đã thêm "${word}" vào chủ đề ${topic} (${level})!`, 'success');
+    }
+
+    function deleteTeacherCustomItem(id) {
+      state.customItems = state.customItems.filter(item => item.id !== id);
+      saveState();
+      prepareWritingPuzzle();
+      renderTeacherCustomList();
+      renderAll();
+    }
+
+    function renderTeacherCustomList() {
+      document.getElementById('customCount').textContent = state.customItems.length;
+      const list = document.getElementById('teacherCustomList');
+      if (state.customItems.length === 0) {
+        list.innerHTML = `<div class="text-slate-400 italic p-2 bg-slate-50 rounded-xl">Chưa có từ vựng tự thêm nào. Thầy/cô có thể thêm từ theo từng Unit trên lớp tại đây!</div>`;
+        return;
+      }
+      list.innerHTML = state.customItems.map(item => `
+        <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+          <div>
+            <span class="text-base mr-1">${item.emoji}</span>
+            <strong class="text-indigo-900">${item.word}</strong> (${item.vn})
+            <span class="ml-1 px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 font-bold text-[10px]">${item.level} • ${item.topic}</span>
+            <div class="text-slate-500 italic">"${item.sentence}"</div>
+          </div>
+          <button onclick="deleteTeacherCustomItem(${item.id})" class="text-rose-500 hover:text-rose-700 font-bold px-2 py-1">
+            Xoá
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function showResetConfirm() {
+      const wrap = document.getElementById('resetConfirmWrap');
+      wrap.innerHTML = `
+        <div class="flex items-center gap-2 bg-rose-50 p-1.5 rounded-xl border border-rose-200">
+          <span class="text-xs font-extrabold text-rose-800">Xác nhận đặt lại điểm sao về 0?</span>
+          <button onclick="confirmResetProgress()" class="bg-rose-600 text-white font-bold px-3 py-1 rounded-lg text-xs">Đồng ý</button>
+          <button onclick="cancelResetProgress()" class="bg-slate-200 text-slate-700 font-bold px-2.5 py-1 rounded-lg text-xs">Huỷ</button>
+        </div>
+      `;
+    }
+
+    function cancelResetProgress() {
+      document.getElementById('resetConfirmWrap').innerHTML = `
+        <button onclick="showResetConfirm()" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold px-4 py-2 rounded-xl text-xs">
+          🔄 Đặt lại điểm sao cho học sinh mới
+        </button>
+      `;
+    }
+
+    function confirmResetProgress() {
+      state.skillStars = { listening: 0, speaking: 0, reading: 0, writing: 0 };
+      state.streak = 0;
+      saveState();
+      updateHeaderAndStats();
+      cancelResetProgress();
+      showToast('Đã đặt lại điểm sao cho lượt học sinh mới!', 'info');
+    }
+
+    // =========================================================================
+    // 13. STRING HELPERS & INITIALIZATION
+    // =========================================================================
+    function escapeQuotes(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    function cleanStoryTags(str) {
+      return String(str || '').replace(/\{([^}]+)\}/g, '$1');
+    }
+
+    function switchMainView() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.onload = function () {
+      loadState();
+      prepareWritingPuzzle();
+      renderAll();
+    };
+  </script>
+</body>
+</html>
